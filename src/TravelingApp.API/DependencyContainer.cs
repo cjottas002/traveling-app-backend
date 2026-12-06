@@ -1,7 +1,7 @@
 using MediatR;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Mvc.Controllers;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
 using System.Security.Claims;
@@ -36,37 +36,39 @@ namespace TravelingApp.API
             services.AddHttpContextAccessor();
             services.AddControllers();
 
-            services.AddSwaggerGen(options =>
+            const string openApiVersion = "v1";
+            services.AddOpenApi(openApiVersion, options =>
             {
-                options.SwaggerDoc("v1", new OpenApiInfo
+                const string bearerScheme = JwtBearerDefaults.AuthenticationScheme;
+
+                options.AddDocumentTransformer((document, _, _) =>
                 {
-                    Title = "TravelingApp API",
-                    Version = "v1"
+                    document.Info.Title = "TravelingApp API";
+                    document.Info.Version = openApiVersion;
+                    document.Components ??= new OpenApiComponents();
+                    document.Components.SecuritySchemes ??= new Dictionary<string, IOpenApiSecurityScheme>();
+                    document.Components.SecuritySchemes[bearerScheme] = new OpenApiSecurityScheme
+                    {
+                        Type = SecuritySchemeType.Http,
+                        Scheme = "bearer",
+                        BearerFormat = "JWT"
+                    };
+                    return Task.CompletedTask;
                 });
 
-                options.TagActionsBy(apiDescription =>
+                options.AddOperationTransformer((operation, context, _) =>
                 {
-                    if (apiDescription.ActionDescriptor is not ControllerActionDescriptor controller)
-                        return [apiDescription.GroupName ?? "Default"];
+                    var metadata = context.Description.ActionDescriptor.EndpointMetadata;
+                    if (metadata.OfType<IAuthorizeData>().Any() && !metadata.OfType<IAllowAnonymous>().Any())
+                    {
+                        operation.Security ??= [];
+                        operation.Security.Add(new OpenApiSecurityRequirement
+                        {
+                            [new OpenApiSecuritySchemeReference(bearerScheme, context.Document)] = []
+                        });
+                    }
 
-                    var name = controller.ControllerTypeInfo.Name;
-                    const string suffix = "Controller";
-                    return [name.EndsWith(suffix, StringComparison.Ordinal) ? name[..^suffix.Length] : name];
-                });
-
-                options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
-                {
-                    Name = "Authorization",
-                    Type = SecuritySchemeType.Http,
-                    Scheme = "bearer",
-                    BearerFormat = "JWT",
-                    In = ParameterLocation.Header,
-                    Description = "Introduce el token JWT.\nEjemplo: abcdef123456"
-                });
-
-                options.AddSecurityRequirement(document => new OpenApiSecurityRequirement
-                {
-                    { new OpenApiSecuritySchemeReference("Bearer", document), [] }
+                    return Task.CompletedTask;
                 });
             });
 

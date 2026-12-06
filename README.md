@@ -11,7 +11,7 @@ API REST para la gestion de viajes, desarrollada con .NET 10 y arquitectura Clea
 - FluentValidation
 - AutoMapper
 - Redis (cache distribuido)
-- Swagger/OpenAPI con Swashbuckle
+- OpenAPI de ASP.NET Core, Scalar y ReDoc
 - Docker + Docker Compose (Alpine)
 - CI/CD con GitHub Actions
 
@@ -22,7 +22,7 @@ src/
   TravelingApp.Domain/           Entidades de dominio
   TravelingApp.Application/      Handlers CQRS, DTOs, interfaces, behaviors, config
   TravelingApp.Infraestructure/  DbContext, migraciones, servicios (Redis, seed)
-  TravelingApp.API/              Entry point: controllers, middleware, DI, Swagger
+  TravelingApp.API/              Entry point: controllers, middleware, DI, OpenAPI
 test/
   TravelingApp.UnitTest/         Tests unitarios con NUnit
 .deploy/
@@ -51,7 +51,11 @@ Los secretos (connection string, JWT key) se configuran via variables de entorno
 dotnet run --project src/TravelingApp.API
 ```
 
-La API estara disponible en `http://localhost:5090` con Swagger en `/swagger`.
+La API estara disponible en `http://localhost:5090`.
+
+- `Development`: referencia interactiva con Scalar en `/scalar/v1`.
+- `Production`: referencia publica de solo lectura con ReDoc en `/docs`.
+- En ambos entornos, el documento OpenAPI esta en `/openapi/v1.json`.
 
 ## Docker
 
