@@ -2,7 +2,7 @@ using AutoMapper;
 using FluentAssertions;
 using NUnit.Framework;
 using TravelingApp.Application.Features.Users.Models;
-using TravelingApp.Application.Mapping;
+using TravelingApp.Application.Mappings;
 using TravelingApp.Domain.Entities;
 
 namespace TravelingApp.UnitTest.Application.Mappings

@@ -13,11 +13,7 @@ using TravelingApp.Domain.Entities;
 
 namespace TravelingApp.Application.Features.Account.Commands.Login
 {
-    public class LoginCommandHandler(
-        UserManager<User> userManager,
-        SignInManager<User> signInManager,
-        IOptions<JwtOptions> jwtOptions)
-        : IRequestHandler<LoginCommand, FrameworkResponse<LoginDto>>
+    public class LoginCommandHandler(UserManager<User> userManager, SignInManager<User> signInManager, IOptions<JwtOptions> jwtOptions) : IRequestHandler<LoginCommand, FrameworkResponse<LoginDto>>
     {
         private readonly JwtOptions _jwt = jwtOptions.Value;
 

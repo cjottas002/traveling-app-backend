@@ -89,7 +89,7 @@ namespace TravelingApp.Application.Extensions
         private static LambdaExpression CreateSelector<TEntity>(string propertyPath)
         {
             var parameter = Expression.Parameter(typeof(TEntity), "e");
-            Expression property = propertyPath.Split('.').Aggregate<string?, Expression>(parameter, (current, name) => Expression.MakeMemberAccess(current, FindProperty(current.Type, name)));
+            Expression property = propertyPath.Split('.').Aggregate<string, Expression>(parameter, (current, name) => Expression.MakeMemberAccess(current, FindProperty(current.Type, name)));
             return Expression.Lambda(property, parameter);
         }
 

@@ -8,7 +8,8 @@ namespace TravelingApp.Application.Features.Destinations.Commands.Update
         public UpdateDestinationCommandValidator()
         {
             RuleFor(x => x.Id)
-                .NotEmpty().WithMessage("El identificador es obligatorio");
+                .NotEmpty()
+                .WithMessage("El identificador es obligatorio");
         }
     }
 }

@@ -10,10 +10,12 @@ namespace TravelingApp.Application.Validators
         protected FrameworkRequestValidator(params string[] sortableFields)
         {
             RuleFor(x => x.PageIndex)
-                .GreaterThanOrEqualTo(1).WithMessage("La página debe ser mayor o igual que 1");
+                .GreaterThanOrEqualTo(1)
+                .WithMessage("La página debe ser mayor o igual que 1");
 
             RuleFor(x => x.PageSize)
-                .GreaterThanOrEqualTo(1).WithMessage("El tamaño de página debe ser mayor o igual que 1");
+                .GreaterThanOrEqualTo(1)
+                .WithMessage("El tamaño de página debe ser mayor o igual que 1");
 
             RuleFor(x => x.OrderBy)
                 .Must(orderBy => QueryExtensions.SplitFields(orderBy).All(sortableFields.Contains))

@@ -19,18 +19,13 @@ public static class AttributedServiceCollectionExtensions
         if (normalizedPrefixes.Length == 0)
             return services;
 
-        var exclusionSet = new HashSet<string>(
-            (excludeFullNames ?? []).Where(name => !string.IsNullOrWhiteSpace(name)),
-            StringComparer.OrdinalIgnoreCase);
+        var exclusionSet = new HashSet<string>((excludeFullNames ?? []).Where(name => !string.IsNullOrWhiteSpace(name)), StringComparer.OrdinalIgnoreCase);
         var loadedAssemblies = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
         foreach (var loadedAssembly in AppDomain.CurrentDomain.GetAssemblies())
-        {
             RegisterAttributedTypesFromAssembly(services, loadedAssembly, normalizedPrefixes, loadedAssemblies, exclusionSet);
-        }
 
         LoadReferencedAssembliesFromEntryAssembly(services, normalizedPrefixes, loadedAssemblies, exclusionSet);
-
         return services;
     }
 
@@ -118,11 +113,13 @@ public static class AttributedServiceCollectionExtensions
 
     private static string[] NormalizePrefixes(IEnumerable<string>? prefixes)
     {
-        return (prefixes ?? [])
+        return
+        [
+            .. (prefixes ?? [])
             .Where(p => !string.IsNullOrWhiteSpace(p))
             .Select(p => p.Trim())
             .Distinct(StringComparer.OrdinalIgnoreCase)
-            .ToArray();
+        ];
     }
 
     private static bool HasFriendlyNamePrefix(string name, IEnumerable<string> prefixes)

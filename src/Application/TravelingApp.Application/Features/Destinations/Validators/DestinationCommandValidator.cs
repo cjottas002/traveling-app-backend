@@ -12,16 +12,19 @@ namespace TravelingApp.Application.Features.Destinations.Validators
         protected DestinationCommandValidator()
         {
             RuleFor(x => x.Name)
-                .NotEmpty().WithMessage("El nombre es obligatorio")
+                .NotEmpty()
+                .WithMessage("El nombre es obligatorio")
                 .MaximumLength(200);
 
             RuleFor(x => x.Country)
-                .NotEmpty().WithMessage("El país es obligatorio")
+                .NotEmpty()
+                .WithMessage("El país es obligatorio")
                 .MaximumLength(100);
 
             RuleFor(x => x.Category)
-                .NotEmpty().WithMessage("La categoría es obligatoria")
-                .Must(c => ValidCategories.Contains(c.ToLower()))
+                .NotEmpty()
+                .WithMessage("La categoría es obligatoria")
+                .Must(c => ValidCategories.Contains(c.ToLowerInvariant()))
                 .WithMessage("Categoría debe ser: beach, mountain, city o nature");
 
             RuleFor(x => x.Description)
