@@ -1,4 +1,4 @@
-﻿using System.Linq.Expressions;
+using System.Linq.Expressions;
 using System.Reflection;
 
 namespace TravelingApp.Application.Extensions
@@ -7,131 +7,96 @@ namespace TravelingApp.Application.Extensions
     {
         extension<TEntity>(IQueryable<TEntity> query) where TEntity : class
         {
-            public IQueryable<TEntity> Page<TKey>(int pageSize, int pageIndex, Expression<Func<TEntity, TKey>> orderBy, bool ascending)
-            {
-                ArgumentNullException.ThrowIfNull(query);
-                ArgumentNullException.ThrowIfNull(orderBy);
-                if (pageSize <= 0) throw new ArgumentOutOfRangeException(nameof(pageSize), "Page size must be greater than zero.");
-                if (pageIndex <= 0) throw new ArgumentOutOfRangeException(nameof(pageIndex), "Page index must be greater than zero.");
-
-                var ordered = ascending ? query.OrderBy(orderBy) : query.OrderByDescending(orderBy);
-                return ordered.Skip((pageIndex - 1) * pageSize).Take(pageSize);
-            }
-
             public IQueryable<TEntity> Page(int pageSize, int pageIndex, string? orderBy, bool ascending)
             {
                 ArgumentNullException.ThrowIfNull(query);
-                if (pageSize <= 0) throw new ArgumentOutOfRangeException(nameof(pageSize), "Page size must be greater than zero.");
-                if (pageIndex <= 0) throw new ArgumentOutOfRangeException(nameof(pageIndex), "Page index must be greater than zero.");
+                ThrowIfInvalidLimits(pageSize, pageIndex);
 
-                bool first = true;
-                if (!string.IsNullOrWhiteSpace(orderBy))
-                {
-                    foreach (var field in orderBy.Split(',', ';').Select(f => f.Trim()).Where(f => f.Length > 0))
-                    {
-                        if (first)
-                        {
-                            query = ascending ? query.OrderBy(field) : query.OrderByDescending(field);
-                            first = false;
-                        }
-                        else
-                        {
-                            query = ascending ? query.ThenBy(field) : query.ThenByDescending(field);
-                        }
-                    }
-                } 
-
-
-                return query.Skip((pageIndex - 1) * pageSize).Take(pageSize);
+                var ordered = OrderByFields(query, orderBy, ascending);
+                return TakePage(ordered, pageSize, pageIndex);
             }
 
             public IOrderedQueryable<TEntity> OrderBy(string fieldName)
             {
-                ArgumentNullException.ThrowIfNull(query);
-                if (string.IsNullOrWhiteSpace(fieldName)) throw new ArgumentException("Field name must be provided.", nameof(fieldName));
-                var resultExp = GenerateMethodCall(query, nameof(OrderBy), fieldName);
-                return (IOrderedQueryable<TEntity>)query.Provider.CreateQuery(resultExp);
+                return ApplyOrder(query, nameof(Queryable.OrderBy), fieldName);
             }
 
-            public IOrderedQueryable<TEntity> ThenBy(string fieldName)
+            private IOrderedQueryable<TEntity> ThenBy(string fieldName)
             {
-                ArgumentNullException.ThrowIfNull(query);
-                if (string.IsNullOrWhiteSpace(fieldName)) throw new ArgumentException("Field name must be provided.", nameof(fieldName));
-                var resultExp = GenerateMethodCall(query, nameof(ThenBy), fieldName);
-                return (IOrderedQueryable<TEntity>)query.Provider.CreateQuery(resultExp);
+                return ApplyOrder(query, nameof(Queryable.ThenBy), fieldName);
             }
 
-            public IOrderedQueryable<TEntity> OrderByDescending(string fieldName)
+            private IOrderedQueryable<TEntity> OrderByDescending(string fieldName)
             {
-                ArgumentNullException.ThrowIfNull(query);
-                if (string.IsNullOrWhiteSpace(fieldName)) throw new ArgumentException("Field name must be provided.", nameof(fieldName));
-                var resultExp = GenerateMethodCall(query, nameof(OrderByDescending), fieldName);
-                return (IOrderedQueryable<TEntity>)query.Provider.CreateQuery(resultExp);
+                return ApplyOrder(query, nameof(Queryable.OrderByDescending), fieldName);
             }
 
-            public IOrderedQueryable<TEntity> ThenByDescending(string fieldName)
+            private IOrderedQueryable<TEntity> ThenByDescending(string fieldName)
             {
-                ArgumentNullException.ThrowIfNull(query);
-                if (string.IsNullOrWhiteSpace(fieldName)) throw new ArgumentException("Field name must be provided.", nameof(fieldName));
-                var resultExp = GenerateMethodCall(query, nameof(ThenByDescending), fieldName);
-                return (IOrderedQueryable<TEntity>)query.Provider.CreateQuery(resultExp);
+                return ApplyOrder(query, nameof(Queryable.ThenByDescending), fieldName);
             }
         }
 
-        public static IEnumerable<TEntity> Between<TEntity, TProperty>(this IEnumerable<TEntity> collection, Func<TEntity, TProperty> propertySelector, TProperty min, TProperty max) where TProperty : IComparable<TProperty>
+        private static void ThrowIfInvalidLimits(int pageSize, int pageIndex)
         {
-            ArgumentNullException.ThrowIfNull(collection);
-            ArgumentNullException.ThrowIfNull(propertySelector);
-
-            return collection
-                .Where(e => {
-                    var val = propertySelector(e);
-                    return val.CompareTo(min) >= 0 && val.CompareTo(max) <= 0;
-                });
+            if (pageSize <= 0)
+                throw new ArgumentOutOfRangeException(nameof(pageSize), "Page size must be greater than zero.");
+            if (pageIndex <= 0)
+                throw new ArgumentOutOfRangeException(nameof(pageIndex), "Page index must be greater than zero.");
         }
 
-        public static IQueryable<TEntity> Between<TEntity, TProperty>(this IQueryable<TEntity> source, Expression<Func<TEntity, TProperty>> propertySelector, TProperty min, TProperty max) where TProperty : IComparable<TProperty>
+        private static IQueryable<TEntity> TakePage<TEntity>(IQueryable<TEntity> query, int pageSize, int pageIndex)
         {
-            ArgumentNullException.ThrowIfNull(source);
-            ArgumentNullException.ThrowIfNull(propertySelector);
-
-            var parameter = propertySelector.Parameters[0];
-            var body = Expression.AndAlso(
-                Expression.GreaterThanOrEqual(propertySelector.Body, Expression.Constant(min, typeof(TProperty))),
-                Expression.LessThanOrEqual(propertySelector.Body, Expression.Constant(max, typeof(TProperty)))
-            );
-            var lambda = Expression.Lambda<Func<TEntity, bool>>(body, parameter);
-            return source.Where(lambda);
+            return query.Skip((pageIndex - 1) * pageSize).Take(pageSize);
         }
 
-        private static LambdaExpression GenerateSelector<TEntity>(string propertyName, out Type resultType) where TEntity : class
+        private static IQueryable<TEntity> OrderByFields<TEntity>(IQueryable<TEntity> query, string? orderBy, bool ascending) where TEntity : class
         {
-            var parameter = Expression.Parameter(typeof(TEntity), "e");
-            Expression propertyAccess = parameter;
-            PropertyInfo? propertyInfo = null;
+            var fields = SplitFields(orderBy);
+            if (fields.Length == 0) return query;
 
-            foreach (var member in propertyName.Split('.'))
+            var ordered = ascending ? query.OrderBy(fields[0]) : query.OrderByDescending(fields[0]);
+            foreach (var field in fields.Skip(1))
             {
-                propertyInfo = propertyAccess.Type.GetProperty(member, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
-                    ?? throw new InvalidOperationException($"No se encontró la propiedad '{member}' en el tipo {propertyAccess.Type.Name}.");
-                propertyAccess = Expression.MakeMemberAccess(propertyAccess, propertyInfo);
+                ordered = ascending ? ordered.ThenBy(field) : ordered.ThenByDescending(field);
             }
 
-            resultType = propertyInfo!.PropertyType;
-            return Expression.Lambda(propertyAccess, parameter);
+            return ordered;
         }
 
-        private static MethodCallExpression GenerateMethodCall<TEntity>(IQueryable<TEntity> source, string methodName, string fieldName) where TEntity : class
+        /// <summary>Separa los campos de orden, delimitados por comas o puntos y comas.</summary>
+        internal static string[] SplitFields(string? orderBy)
         {
-            var selector = GenerateSelector<TEntity>(fieldName, out var selectorResultType);
+            return orderBy?.Split([',', ';'], StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries) ?? [];
+        }
 
-            return Expression.Call(
+        private static IOrderedQueryable<TEntity> ApplyOrder<TEntity>(IQueryable<TEntity> query, string methodName, string fieldName) where TEntity : class
+        {
+            ArgumentNullException.ThrowIfNull(query);
+            if (string.IsNullOrWhiteSpace(fieldName)) throw new ArgumentException("Field name must be provided.", nameof(fieldName));
+
+            var selector = CreateSelector<TEntity>(fieldName);
+            var orderCall = Expression.Call(
                 typeof(Queryable),
                 methodName,
-                [typeof(TEntity), selectorResultType],
-                source.Expression,
-                Expression.Quote(selector)
-            );
+                [typeof(TEntity), selector.ReturnType],
+                query.Expression,
+                Expression.Quote(selector));
+
+            return (IOrderedQueryable<TEntity>)query.Provider.CreateQuery(orderCall);
+        }
+
+        private static LambdaExpression CreateSelector<TEntity>(string propertyPath)
+        {
+            var parameter = Expression.Parameter(typeof(TEntity), "e");
+            Expression property = propertyPath.Split('.').Aggregate<string?, Expression>(parameter, (current, name) => Expression.MakeMemberAccess(current, FindProperty(current.Type, name)));
+            return Expression.Lambda(property, parameter);
+        }
+
+        private static PropertyInfo FindProperty(Type type, string name)
+        {
+            return type.GetProperty(name, BindingFlags.Instance | BindingFlags.Public)
+                   ?? throw new InvalidOperationException($"No se encontró la propiedad '{name}' en el tipo {type.Name}.");
         }
     }
 }

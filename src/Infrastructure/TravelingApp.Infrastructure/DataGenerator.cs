@@ -8,10 +8,7 @@ using TravelingApp.Infrastructure.Context;
 namespace TravelingApp.Infrastructure
 {
     [ScopedService(typeof(IDataSeeder))]
-    public class DataGenerator(
-        TravelingAppDbContext context,
-        UserManager<User> userManager,
-        RoleManager<IdentityRole> roleManager) : IDataSeeder
+    public class DataGenerator(TravelingAppDbContext context, UserManager<User> userManager, RoleManager<IdentityRole> roleManager) : IDataSeeder
     {
         public async Task SeedAsync()
         {

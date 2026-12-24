@@ -25,6 +25,48 @@ namespace TravelingApp.UnitTest.Application.Extensions
         }
 
         [Test]
+        public void Page_Should_Apply_The_Descending_Order_To_Every_Field()
+        {
+            var result = _destinations.Page(10, 1, "Category, Name", false);
+
+            result.Select(d => d.Name).Should().Equal("B", "A", "C");
+        }
+
+        [Test]
+        public void Page_Should_Accept_Semicolons_And_Ignore_Empty_Fields()
+        {
+            var result = _destinations.Page(10, 1, " ; Category ;, Name;", true);
+
+            result.Select(d => d.Name).Should().Equal("C", "A", "B");
+        }
+
+        [TestCase(null)]
+        [TestCase(" ")]
+        [TestCase(",;")]
+        public void Page_Should_Keep_The_Original_Order_Without_Fields(string? orderBy)
+        {
+            var result = _destinations.Page(2, 1, orderBy, true);
+
+            result.Select(d => d.Name).Should().Equal("B", "C");
+        }
+
+        [Test]
+        public void OrderBy_Should_Follow_Nested_Properties()
+        {
+            var destinations = new[] { DestinationMother.Create("Oslo"), DestinationMother.Create("Rif") }.AsQueryable();
+
+            destinations.OrderBy("Name.Length").Select(d => d.Name).Should().Equal("Rif", "Oslo");
+        }
+
+        [Test]
+        public void OrderBy_Should_Reject_An_Empty_Field()
+        {
+            var act = () => _destinations.OrderBy(" ");
+
+            act.Should().Throw<ArgumentException>().WithParameterName("fieldName");
+        }
+
+        [Test]
         public void Page_Should_Be_Empty_After_The_Last_One()
         {
             _destinations.Page(2, 3, "Name", true).Should().BeEmpty();

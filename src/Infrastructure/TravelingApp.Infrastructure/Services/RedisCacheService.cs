@@ -8,10 +8,7 @@ using TravelingApp.Application.DependencyInjection;
 namespace TravelingApp.Infrastructure.Services
 {
     [ScopedService(typeof(ICacheService))]
-    public class RedisCacheService(
-        IDistributedCache cache,
-        IConnectionMultiplexer redis,
-        ILogger<RedisCacheService> logger) : ICacheService
+    public class RedisCacheService(IDistributedCache cache, IConnectionMultiplexer redis, ILogger<RedisCacheService> logger) : ICacheService
     {
         public async Task<T?> GetAsync<T>(string key)
         {
