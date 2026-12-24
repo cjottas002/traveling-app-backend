@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
 using MediatR;
 using TravelingApp.Application.Models;
-using TravelingApp.Application.Features.Account.Models;
+using TravelingApp.Application.Features.Account.Dtos;
 
 namespace TravelingApp.Application.Features.Account.Commands.Login
 {

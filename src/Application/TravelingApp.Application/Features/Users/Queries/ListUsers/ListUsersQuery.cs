@@ -1,7 +1,7 @@
 using TravelingApp.Application.Models;
 using MediatR;
 using TravelingApp.Application.Abstractions;
-using TravelingApp.Application.Features.Users.Models;
+using TravelingApp.Application.Features.Users.Dtos;
 
 namespace TravelingApp.Application.Features.Users.Queries.ListUsers
 {

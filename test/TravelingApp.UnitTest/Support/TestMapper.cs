@@ -1,6 +1,6 @@
 using AutoMapper;
 using Microsoft.Extensions.Logging.Abstractions;
-using TravelingApp.Application.Mappings;
+using TravelingApp.Application.Features.Destinations.Mappings;
 
 namespace TravelingApp.UnitTest.Support
 {

@@ -4,17 +4,13 @@ using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Http;
 using TravelingApp.Application.Abstractions;
-using TravelingApp.Application.Features.Destinations.Models;
+using TravelingApp.Application.Features.Destinations.Dtos;
 using TravelingApp.Application.Models;
 using TravelingApp.Domain.Entities;
 
 namespace TravelingApp.Application.Features.Destinations.Commands.Create
 {
-    public class CreateDestinationCommandHandler(
-        IAppDbContext dbContext,
-        IMapper mapper,
-        IHttpContextAccessor httpContextAccessor)
-        : IRequestHandler<CreateDestinationCommand, FrameworkResponse<DestinationDto>>
+    public class CreateDestinationCommandHandler(IAppDbContext dbContext, IMapper mapper, IHttpContextAccessor httpContextAccessor) : IRequestHandler<CreateDestinationCommand, FrameworkResponse<DestinationDto>>
     {
         public async Task<FrameworkResponse<DestinationDto>> Handle(CreateDestinationCommand request, CancellationToken cancellationToken)
         {

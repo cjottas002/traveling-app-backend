@@ -4,10 +4,10 @@ using Moq;
 using NUnit.Framework;
 using TravelingApp.Application.Abstractions;
 using TravelingApp.Application.Behaviors;
-using TravelingApp.Application.Features.Users.Models;
+using TravelingApp.Application.Features.Users.Dtos;
 using TravelingApp.Application.Features.Users.Queries.ListUsers;
 using TravelingApp.Application.Features.Account.Commands.Login;
-using TravelingApp.Application.Features.Account.Models;
+using TravelingApp.Application.Features.Account.Dtos;
 using TravelingApp.Application.Models;
 
 namespace TravelingApp.UnitTest.Application.Behaviors

@@ -10,7 +10,7 @@ using TravelingApp.Api.Controllers;
 using TravelingApp.Application.Features.Destinations.Commands.Create;
 using TravelingApp.Application.Features.Destinations.Commands.Delete;
 using TravelingApp.Application.Features.Destinations.Commands.Update;
-using TravelingApp.Application.Features.Destinations.Models;
+using TravelingApp.Application.Features.Destinations.Dtos;
 using TravelingApp.Application.Features.Destinations.Queries.GetById;
 using TravelingApp.Application.Models;
 

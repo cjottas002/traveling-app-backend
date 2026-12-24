@@ -1,8 +1,8 @@
 using AutoMapper;
-using TravelingApp.Application.Features.Destinations.Models;
+using TravelingApp.Application.Features.Destinations.Dtos;
 using TravelingApp.Domain.Entities;
 
-namespace TravelingApp.Application.Mappings
+namespace TravelingApp.Application.Features.Destinations.Mappings
 {
     public class DestinationProfile : Profile
     {

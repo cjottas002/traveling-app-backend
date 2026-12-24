@@ -1,4 +1,4 @@
-namespace TravelingApp.Application.Features.Destinations.Models
+namespace TravelingApp.Application.Features.Destinations.Interfaces
 {
     public interface IDestinationCommand
     {

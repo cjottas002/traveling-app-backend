@@ -1,6 +1,7 @@
 using System.Text.Json.Serialization;
 using MediatR;
-using TravelingApp.Application.Features.Destinations.Models;
+using TravelingApp.Application.Features.Destinations.Dtos;
+using TravelingApp.Application.Features.Destinations.Interfaces;
 using TravelingApp.Application.Models;
 
 namespace TravelingApp.Application.Features.Destinations.Commands.Update

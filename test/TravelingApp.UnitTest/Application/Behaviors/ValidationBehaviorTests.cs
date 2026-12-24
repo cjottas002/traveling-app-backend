@@ -6,7 +6,7 @@ using Moq;
 using NUnit.Framework;
 using TravelingApp.Application.Behaviors;
 using TravelingApp.Application.Features.Account.Commands.Login;
-using TravelingApp.Application.Features.Account.Models;
+using TravelingApp.Application.Features.Account.Dtos;
 using TravelingApp.Application.Models;
 
 namespace TravelingApp.UnitTest.Application.Behaviors

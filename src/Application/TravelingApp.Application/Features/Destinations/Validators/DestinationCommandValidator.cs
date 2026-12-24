@@ -1,5 +1,5 @@
 using FluentValidation;
-using TravelingApp.Application.Features.Destinations.Models;
+using TravelingApp.Application.Features.Destinations.Interfaces;
 
 namespace TravelingApp.Application.Features.Destinations.Validators
 {

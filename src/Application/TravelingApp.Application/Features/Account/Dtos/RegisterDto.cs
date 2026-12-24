@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
 using TravelingApp.Application.Models;
 
-namespace TravelingApp.Application.Features.Account.Models
+namespace TravelingApp.Application.Features.Account.Dtos
 {
     public class RegisterDto : ResponseDto
     {

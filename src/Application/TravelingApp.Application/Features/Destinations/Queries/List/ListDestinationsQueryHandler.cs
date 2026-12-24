@@ -3,7 +3,7 @@ using MediatR;
 using Microsoft.EntityFrameworkCore;
 using TravelingApp.Application.Abstractions;
 using TravelingApp.Application.Extensions;
-using TravelingApp.Application.Features.Destinations.Models;
+using TravelingApp.Application.Features.Destinations.Dtos;
 using TravelingApp.Domain.Entities;
 
 namespace TravelingApp.Application.Features.Destinations.Queries.List

@@ -1,8 +1,8 @@
 ﻿using AutoMapper;
-using TravelingApp.Application.Features.Users.Models;
+using TravelingApp.Application.Features.Users.Dtos;
 using TravelingApp.Domain.Entities;
 
-namespace TravelingApp.Application.Mappings
+namespace TravelingApp.Application.Features.Users.Mappings
 {
 
     public class UserProfile : Profile

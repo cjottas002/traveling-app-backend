@@ -3,7 +3,7 @@ using MediatR;
 using Microsoft.AspNetCore.Identity;
 using TravelingApp.Application.Constants;
 using TravelingApp.Application.Models;
-using TravelingApp.Application.Features.Account.Models;
+using TravelingApp.Application.Features.Account.Dtos;
 using TravelingApp.Domain.Entities;
 
 namespace TravelingApp.Application.Features.Account.Commands.Register

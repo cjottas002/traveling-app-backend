@@ -6,7 +6,7 @@ using Microsoft.Extensions.Options;
 using Moq;
 using NUnit.Framework;
 using StackExchange.Redis;
-using TravelingApp.Application.Features.Destinations.Models;
+using TravelingApp.Application.Features.Destinations.Dtos;
 using TravelingApp.Infrastructure.Services;
 
 namespace TravelingApp.UnitTest.Infrastructure.Services

@@ -1,10 +1,10 @@
 using FluentAssertions;
 using NUnit.Framework;
-using TravelingApp.Application.Features.Destinations.Models;
+using TravelingApp.Application.Features.Destinations.Dtos;
 using TravelingApp.Domain.Entities;
 using TravelingApp.UnitTest.Support;
 
-namespace TravelingApp.UnitTest.Application.Mappings
+namespace TravelingApp.UnitTest.Application.Features.Destinations.Mappings
 {
     [TestFixture]
     public class DestinationProfileTests

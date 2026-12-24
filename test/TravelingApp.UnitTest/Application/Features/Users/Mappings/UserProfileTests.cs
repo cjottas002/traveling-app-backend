@@ -1,11 +1,11 @@
 using AutoMapper;
 using FluentAssertions;
 using NUnit.Framework;
-using TravelingApp.Application.Features.Users.Models;
-using TravelingApp.Application.Mappings;
+using TravelingApp.Application.Features.Users.Dtos;
+using TravelingApp.Application.Features.Users.Mappings;
 using TravelingApp.Domain.Entities;
 
-namespace TravelingApp.UnitTest.Application.Mappings
+namespace TravelingApp.UnitTest.Application.Features.Users.Mappings
 {
     [TestFixture]
     public class UserProfileTests

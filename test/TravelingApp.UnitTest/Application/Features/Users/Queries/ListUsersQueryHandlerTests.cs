@@ -3,9 +3,9 @@ using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
 using NUnit.Framework;
 using TravelingApp.Application.Features.Users.Queries.ListUsers;
-using TravelingApp.Application.Mappings;
 using TravelingApp.Domain.Entities;
 using TravelingApp.UnitTest.Support;
+using TravelingApp.Application.Features.Users.Mappings;
 
 namespace TravelingApp.UnitTest.Application.Features.Users.Queries
 {

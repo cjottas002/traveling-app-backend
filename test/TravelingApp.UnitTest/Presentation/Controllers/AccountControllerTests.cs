@@ -7,7 +7,7 @@ using NUnit.Framework;
 using TravelingApp.Api.Controllers;
 using TravelingApp.Application.Features.Account.Commands.Login;
 using TravelingApp.Application.Features.Account.Commands.Register;
-using TravelingApp.Application.Features.Account.Models;
+using TravelingApp.Application.Features.Account.Dtos;
 using TravelingApp.Application.Models;
 
 namespace TravelingApp.UnitTest.Presentation.Controllers

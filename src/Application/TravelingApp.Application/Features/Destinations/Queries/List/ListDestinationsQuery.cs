@@ -1,6 +1,6 @@
 using MediatR;
 using TravelingApp.Application.Abstractions;
-using TravelingApp.Application.Features.Destinations.Models;
+using TravelingApp.Application.Features.Destinations.Dtos;
 using TravelingApp.Application.Models;
 
 namespace TravelingApp.Application.Features.Destinations.Queries.List

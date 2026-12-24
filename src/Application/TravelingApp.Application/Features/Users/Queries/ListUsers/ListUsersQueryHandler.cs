@@ -2,7 +2,7 @@ using AutoMapper;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using TravelingApp.Application.Abstractions;
-using TravelingApp.Application.Features.Users.Models;
+using TravelingApp.Application.Features.Users.Dtos;
 using TravelingApp.Application.Extensions;
 using TravelingApp.Domain.Entities;
 
