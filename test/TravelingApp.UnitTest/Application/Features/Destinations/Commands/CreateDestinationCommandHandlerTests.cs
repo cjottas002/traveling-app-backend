@@ -1,12 +1,9 @@
-using AutoMapper;
 using FluentAssertions;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Logging.Abstractions;
 using NUnit.Framework;
 using TravelingApp.Application.Features.Destinations.Commands.Create;
-using TravelingApp.Application.Mappings;
-using TravelingApp.UnitTest.Application.Features.Users.Queries;
+using TravelingApp.UnitTest.Support;
 
 namespace TravelingApp.UnitTest.Application.Features.Destinations.Commands
 {
@@ -19,16 +16,8 @@ namespace TravelingApp.UnitTest.Application.Features.Destinations.Commands
         [SetUp]
         public void Setup()
         {
-            var mapper = new MapperConfiguration(
-                cfg => cfg.AddProfile(new DestinationProfile()),
-                new NullLoggerFactory()).CreateMapper();
-
-            var options = new DbContextOptionsBuilder<TestDbContext>()
-                .UseInMemoryDatabase(Guid.NewGuid().ToString())
-                .Options;
-
-            _dbContext = new TestDbContext(options);
-            _handler = new CreateDestinationCommandHandler(_dbContext, mapper, new HttpContextAccessor());
+            _dbContext = TestDbContext.Create();
+            _handler = new CreateDestinationCommandHandler(_dbContext, TestMapper.Create(), new HttpContextAccessor());
         }
 
         [TearDown]

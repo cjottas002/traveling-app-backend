@@ -5,80 +5,80 @@ namespace TravelingApp.Application.Extensions
 {
     public static class QueryExtensions
     {
-        public static IQueryable<TEntity> Page<TEntity, TKey>(this IQueryable<TEntity> query, int pageSize, int pageIndex, Expression<Func<TEntity, TKey>> orderBy, bool ascending)
-            where TEntity : class
+        extension<TEntity>(IQueryable<TEntity> query) where TEntity : class
         {
-            ArgumentNullException.ThrowIfNull(query);
-            ArgumentNullException.ThrowIfNull(orderBy);
-            if (pageSize <= 0) throw new ArgumentOutOfRangeException(nameof(pageSize), "Page size must be greater than zero.");
-            if (pageIndex < 0) throw new ArgumentOutOfRangeException(nameof(pageIndex), "Page index cannot be negative.");
-
-            var ordered = ascending ? query.OrderBy(orderBy) : query.OrderByDescending(orderBy);
-            return ordered.Skip((pageIndex - 1) * pageSize).Take(pageSize);
-        }
-
-        public static IQueryable<TEntity> Page<TEntity>(this IQueryable<TEntity> query, int pageSize, int pageIndex, string? orderBy, bool ascending)
-            where TEntity : class
-        {
-            ArgumentNullException.ThrowIfNull(query);
-            if (pageSize <= 0) throw new ArgumentOutOfRangeException(nameof(pageSize), "Page size must be greater than zero.");
-            if (pageIndex < 0) throw new ArgumentOutOfRangeException(nameof(pageIndex), "Page index cannot be negative.");
-
-            bool first = true;
-            if (!string.IsNullOrWhiteSpace(orderBy))
+            public IQueryable<TEntity> Page<TKey>(int pageSize, int pageIndex, Expression<Func<TEntity, TKey>> orderBy, bool ascending)
             {
-                foreach (var field in orderBy.Split(',', ';').Select(f => f.Trim()).Where(f => f.Length > 0))
+                ArgumentNullException.ThrowIfNull(query);
+                ArgumentNullException.ThrowIfNull(orderBy);
+                if (pageSize <= 0) throw new ArgumentOutOfRangeException(nameof(pageSize), "Page size must be greater than zero.");
+                if (pageIndex <= 0) throw new ArgumentOutOfRangeException(nameof(pageIndex), "Page index must be greater than zero.");
+
+                var ordered = ascending ? query.OrderBy(orderBy) : query.OrderByDescending(orderBy);
+                return ordered.Skip((pageIndex - 1) * pageSize).Take(pageSize);
+            }
+
+            public IQueryable<TEntity> Page(int pageSize, int pageIndex, string? orderBy, bool ascending)
+            {
+                ArgumentNullException.ThrowIfNull(query);
+                if (pageSize <= 0) throw new ArgumentOutOfRangeException(nameof(pageSize), "Page size must be greater than zero.");
+                if (pageIndex <= 0) throw new ArgumentOutOfRangeException(nameof(pageIndex), "Page index must be greater than zero.");
+
+                bool first = true;
+                if (!string.IsNullOrWhiteSpace(orderBy))
                 {
-                    if (first)
+                    foreach (var field in orderBy.Split(',', ';').Select(f => f.Trim()).Where(f => f.Length > 0))
                     {
-                        query = ascending ? query.OrderBy(field) : query.OrderByDescending(field);
-                        first = false;
+                        if (first)
+                        {
+                            query = ascending ? query.OrderBy(field) : query.OrderByDescending(field);
+                            first = false;
+                        }
+                        else
+                        {
+                            query = ascending ? query.ThenBy(field) : query.ThenByDescending(field);
+                        }
                     }
-                    else
-                    {
-                        query = ascending ? query.ThenBy(field) : query.ThenByDescending(field);
-                    }
-                }
-            } 
+                } 
 
 
-            return query.Skip((pageIndex - 1) * pageSize).Take(pageSize);
+                return query.Skip((pageIndex - 1) * pageSize).Take(pageSize);
+            }
+
+            public IOrderedQueryable<TEntity> OrderBy(string fieldName)
+            {
+                ArgumentNullException.ThrowIfNull(query);
+                if (string.IsNullOrWhiteSpace(fieldName)) throw new ArgumentException("Field name must be provided.", nameof(fieldName));
+                var resultExp = GenerateMethodCall(query, nameof(OrderBy), fieldName);
+                return (IOrderedQueryable<TEntity>)query.Provider.CreateQuery(resultExp);
+            }
+
+            public IOrderedQueryable<TEntity> ThenBy(string fieldName)
+            {
+                ArgumentNullException.ThrowIfNull(query);
+                if (string.IsNullOrWhiteSpace(fieldName)) throw new ArgumentException("Field name must be provided.", nameof(fieldName));
+                var resultExp = GenerateMethodCall(query, nameof(ThenBy), fieldName);
+                return (IOrderedQueryable<TEntity>)query.Provider.CreateQuery(resultExp);
+            }
+
+            public IOrderedQueryable<TEntity> OrderByDescending(string fieldName)
+            {
+                ArgumentNullException.ThrowIfNull(query);
+                if (string.IsNullOrWhiteSpace(fieldName)) throw new ArgumentException("Field name must be provided.", nameof(fieldName));
+                var resultExp = GenerateMethodCall(query, nameof(OrderByDescending), fieldName);
+                return (IOrderedQueryable<TEntity>)query.Provider.CreateQuery(resultExp);
+            }
+
+            public IOrderedQueryable<TEntity> ThenByDescending(string fieldName)
+            {
+                ArgumentNullException.ThrowIfNull(query);
+                if (string.IsNullOrWhiteSpace(fieldName)) throw new ArgumentException("Field name must be provided.", nameof(fieldName));
+                var resultExp = GenerateMethodCall(query, nameof(ThenByDescending), fieldName);
+                return (IOrderedQueryable<TEntity>)query.Provider.CreateQuery(resultExp);
+            }
         }
 
-        public static IOrderedQueryable<TEntity> OrderBy<TEntity>(this IQueryable<TEntity> query, string fieldName) where TEntity : class
-        {
-            ArgumentNullException.ThrowIfNull(query);
-            if (string.IsNullOrWhiteSpace(fieldName)) throw new ArgumentException("Field name must be provided.", nameof(fieldName));
-            var resultExp = GenerateMethodCall(query, nameof(OrderBy), fieldName);
-            return (IOrderedQueryable<TEntity>)query.Provider.CreateQuery(resultExp);
-        }
-
-        public static IOrderedQueryable<TEntity> ThenBy<TEntity>(this IQueryable<TEntity> query, string fieldName) where TEntity : class
-        {
-            ArgumentNullException.ThrowIfNull(query);
-            if (string.IsNullOrWhiteSpace(fieldName)) throw new ArgumentException("Field name must be provided.", nameof(fieldName));
-            var resultExp = GenerateMethodCall(query, nameof(ThenBy), fieldName);
-            return (IOrderedQueryable<TEntity>)query.Provider.CreateQuery(resultExp);
-        }
-
-        public static IOrderedQueryable<TEntity> OrderByDescending<TEntity>(this IQueryable<TEntity> query, string fieldName) where TEntity : class
-        {
-            ArgumentNullException.ThrowIfNull(query);
-            if (string.IsNullOrWhiteSpace(fieldName)) throw new ArgumentException("Field name must be provided.", nameof(fieldName));
-            var resultExp = GenerateMethodCall(query, nameof(OrderByDescending), fieldName);
-            return (IOrderedQueryable<TEntity>)query.Provider.CreateQuery(resultExp);
-        }
-
-        public static IOrderedQueryable<TEntity> ThenByDescending<TEntity>(this IQueryable<TEntity> query, string fieldName) where TEntity : class
-        {
-            ArgumentNullException.ThrowIfNull(query);
-            if (string.IsNullOrWhiteSpace(fieldName)) throw new ArgumentException("Field name must be provided.", nameof(fieldName));
-            var resultExp = GenerateMethodCall(query, nameof(ThenByDescending), fieldName);
-            return (IOrderedQueryable<TEntity>)query.Provider.CreateQuery(resultExp);
-        }
-
-        public static IEnumerable<TEntity> Between<TEntity, TProperty>(this IEnumerable<TEntity> collection, Func<TEntity, TProperty> propertySelector, TProperty min, TProperty max)
-            where TProperty : IComparable<TProperty>
+        public static IEnumerable<TEntity> Between<TEntity, TProperty>(this IEnumerable<TEntity> collection, Func<TEntity, TProperty> propertySelector, TProperty min, TProperty max) where TProperty : IComparable<TProperty>
         {
             ArgumentNullException.ThrowIfNull(collection);
             ArgumentNullException.ThrowIfNull(propertySelector);
@@ -90,8 +90,7 @@ namespace TravelingApp.Application.Extensions
                 });
         }
 
-        public static IQueryable<TEntity> Between<TEntity, TProperty>(this IQueryable<TEntity> source, Expression<Func<TEntity, TProperty>> propertySelector, TProperty min, TProperty max)
-            where TProperty : IComparable<TProperty>
+        public static IQueryable<TEntity> Between<TEntity, TProperty>(this IQueryable<TEntity> source, Expression<Func<TEntity, TProperty>> propertySelector, TProperty min, TProperty max) where TProperty : IComparable<TProperty>
         {
             ArgumentNullException.ThrowIfNull(source);
             ArgumentNullException.ThrowIfNull(propertySelector);

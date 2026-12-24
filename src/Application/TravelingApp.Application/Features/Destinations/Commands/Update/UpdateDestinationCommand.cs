@@ -5,7 +5,7 @@ using TravelingApp.Application.Models;
 
 namespace TravelingApp.Application.Features.Destinations.Commands.Update
 {
-    public class UpdateDestinationCommand : IRequest<FrameworkResponse<DestinationDto>>
+    public class UpdateDestinationCommand : IRequest<FrameworkResponse<DestinationDto>>, IDestinationCommand
     {
         [JsonPropertyName("id")]
         public Guid Id { get; set; }

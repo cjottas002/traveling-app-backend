@@ -2,10 +2,10 @@ using AutoMapper;
 using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
 using NUnit.Framework;
-using TravelingApp.Application.Abstractions;
 using TravelingApp.Application.Features.Users.Queries.ListUsers;
 using TravelingApp.Application.Mapping;
 using TravelingApp.Domain.Entities;
+using TravelingApp.UnitTest.Support;
 
 namespace TravelingApp.UnitTest.Application.Features.Users.Queries
 {
@@ -96,11 +96,5 @@ namespace TravelingApp.UnitTest.Application.Features.Users.Queries
             result.Count.Should().Be(5);
             result.Data.Should().HaveCount(2);
         }
-    }
-
-    internal class TestDbContext(DbContextOptions<TestDbContext> options) : DbContext(options), IAppDbContext
-    {
-        public DbSet<User> Users { get; set; }
-        public DbSet<Destination> Destinations { get; set; }
     }
 }

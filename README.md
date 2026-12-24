@@ -105,7 +105,6 @@ make test-unit
 | PUT | /api/Destination/Update | Admin | Editar destino |
 | DELETE | /api/Destination/Delete/{id} | Admin | Borrar destino |
 
-## Credenciales seed
+## Datos iniciales
 
-- Usuario: `admin` / `Admin123!` (rol Admin)
-- Destinos: Tokio, Amazonas
+- Destinos: Playa de Cancún, Alpes Suizos, Tokio, Amazonas

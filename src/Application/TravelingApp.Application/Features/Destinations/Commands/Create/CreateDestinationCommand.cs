@@ -5,7 +5,7 @@ using TravelingApp.Application.Models;
 
 namespace TravelingApp.Application.Features.Destinations.Commands.Create
 {
-    public class CreateDestinationCommand : IRequest<FrameworkResponse<DestinationDto>>
+    public class CreateDestinationCommand : IRequest<FrameworkResponse<DestinationDto>>, IDestinationCommand
     {
         /// <summary>
         /// Identificador asignado por el cliente. Permite crear sin conexión y reintentar sin duplicar.
