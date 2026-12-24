@@ -5,7 +5,7 @@ using System.Text.Json;
 using TravelingApp.Application.Abstractions;
 using TravelingApp.Application.DependencyInjection;
 
-namespace TravelingApp.Infraestructure.Services
+namespace TravelingApp.Infrastructure.Services
 {
     [ScopedService(typeof(ICacheService))]
     public class RedisCacheService(

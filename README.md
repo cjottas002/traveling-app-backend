@@ -21,7 +21,7 @@ API REST para la gestion de viajes, desarrollada con .NET 10 y arquitectura Clea
 src/
   Domain/TravelingApp.Domain/                    Entidades de dominio
   Application/TravelingApp.Application/          Handlers CQRS, DTOs, interfaces, behaviors, config
-  Infrastructure/TravelingApp.Infraestructure/   DbContext, migraciones, servicios (Redis, seed)
+  Infrastructure/TravelingApp.Infrastructure/    DbContext, migraciones, servicios (Redis, seed)
   Presentation/TravelingApp.Api/                 Entry point: controllers, middleware, DI, OpenAPI
 test/
   TravelingApp.UnitTest/                         Tests unitarios con NUnit

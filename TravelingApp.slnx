@@ -7,7 +7,7 @@
     <Project Path="src/Application/TravelingApp.Application/TravelingApp.Application.csproj" />
   </Folder>
   <Folder Name="/src/Infrastructure/">
-    <Project Path="src/Infrastructure/TravelingApp.Infraestructure/TravelingApp.Infraestructure.csproj" />
+    <Project Path="src/Infrastructure/TravelingApp.Infrastructure/TravelingApp.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/src/Presentation/">
     <Project Path="src/Presentation/TravelingApp.Api/TravelingApp.Api.csproj" />

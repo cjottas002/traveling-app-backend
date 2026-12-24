@@ -2,7 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using TravelingApp.Domain.Entities;
 
-namespace TravelingApp.Infraestructure.Context.Configurations
+namespace TravelingApp.Infrastructure.Context.Configurations
 {
     public class DestinationConfiguration : IEntityTypeConfiguration<Destination>
     {

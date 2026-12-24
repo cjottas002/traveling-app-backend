@@ -9,7 +9,7 @@ WORKDIR /src
 COPY ["src/Presentation/TravelingApp.Api/TravelingApp.Api.csproj", "src/Presentation/TravelingApp.Api/"]
 COPY ["src/Application/TravelingApp.Application/TravelingApp.Application.csproj", "src/Application/TravelingApp.Application/"]
 COPY ["src/Domain/TravelingApp.Domain/TravelingApp.Domain.csproj", "src/Domain/TravelingApp.Domain/"]
-COPY ["src/Infrastructure/TravelingApp.Infraestructure/TravelingApp.Infraestructure.csproj", "src/Infrastructure/TravelingApp.Infraestructure/"]
+COPY ["src/Infrastructure/TravelingApp.Infrastructure/TravelingApp.Infrastructure.csproj", "src/Infrastructure/TravelingApp.Infrastructure/"]
 RUN dotnet restore "./src/Presentation/TravelingApp.Api/TravelingApp.Api.csproj"
 COPY . .
 WORKDIR "/src/src/Presentation/TravelingApp.Api"

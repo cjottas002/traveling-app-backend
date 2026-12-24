@@ -2,10 +2,10 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using StackExchange.Redis;
-using TravelingApp.Infraestructure.Context;
-using TravelingApp.Infraestructure.Interceptors;
+using TravelingApp.Infrastructure.Context;
+using TravelingApp.Infrastructure.Interceptors;
 
-namespace TravelingApp.Infraestructure
+namespace TravelingApp.Infrastructure
 {
     public static class RegisterDbService
     {

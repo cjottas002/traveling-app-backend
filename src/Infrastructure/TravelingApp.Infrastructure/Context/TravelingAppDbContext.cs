@@ -4,7 +4,7 @@ using Microsoft.Extensions.Configuration;
 using TravelingApp.Application.Abstractions;
 using TravelingApp.Domain.Entities;
 
-namespace TravelingApp.Infraestructure.Context
+namespace TravelingApp.Infrastructure.Context
 {
     public class TravelingAppDbContext(DbContextOptions<TravelingAppDbContext> options, IConfiguration configuration) : IdentityDbContext<User>(options), IAppDbContext
     {

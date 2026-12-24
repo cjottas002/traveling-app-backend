@@ -2,7 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using TravelingApp.Application.Abstractions;
 
-namespace TravelingApp.Infraestructure.Interceptors
+namespace TravelingApp.Infrastructure.Interceptors
 {
     public class CacheInvalidationInterceptor(ICacheService cacheService) : SaveChangesInterceptor
     {

@@ -5,11 +5,11 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
-using TravelingApp.Infraestructure.Context;
+using TravelingApp.Infrastructure.Context;
 
 #nullable disable
 
-namespace TravelingApp.Infraestructure.Migrations
+namespace TravelingApp.Infrastructure.Migrations
 {
     [DbContext(typeof(TravelingAppDbContext))]
     [Migration("20260331120303_InitialCreate")]

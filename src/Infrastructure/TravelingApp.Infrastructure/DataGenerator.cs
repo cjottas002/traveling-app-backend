@@ -3,9 +3,9 @@ using TravelingApp.Application.Abstractions;
 using TravelingApp.Application.Constants;
 using TravelingApp.Application.DependencyInjection;
 using TravelingApp.Domain.Entities;
-using TravelingApp.Infraestructure.Context;
+using TravelingApp.Infrastructure.Context;
 
-namespace TravelingApp.Infraestructure
+namespace TravelingApp.Infrastructure
 {
     [ScopedService(typeof(IDataSeeder))]
     public class DataGenerator(
