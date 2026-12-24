@@ -9,8 +9,8 @@ namespace TravelingApp.Application.Features.Destinations.Queries.List
     {
         public string? Category { get; set; }
 
-        public string CacheKey => $"Destinations:page={PageIndex}:size={PageSize}:sort={OrderBy}:{(OrderByAsc ? "asc" : "desc")}:cat={Category ?? "all"}";
-        public double? SlidingExpirationMinutes => 5;
-        public double? AbsoluteExpirationMinutes => 10;
+        string ICacheableQuery.CacheKey => $"Destinations:page={PageIndex}:size={PageSize}:sort={OrderBy}:{(OrderByAsc ? "asc" : "desc")}:cat={Category ?? "all"}";
+        double? ICacheableQuery.SlidingExpirationMinutes => 5;
+        double? ICacheableQuery.AbsoluteExpirationMinutes => 10;
     }
 }

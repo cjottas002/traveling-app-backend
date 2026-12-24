@@ -110,20 +110,6 @@ namespace TravelingApp.Api
                      ClockSkew = TimeSpan.Zero,
                      RoleClaimType = ClaimTypes.Role
                  };
-
-                 options.Events = new JwtBearerEvents
-                 {
-                     OnMessageReceived = context =>
-                     {
-                         var token = context.Request.Cookies["AuthToken"];
-                         if (!string.IsNullOrEmpty(token))
-                         {
-                             context.Token = token;
-                         }
-
-                         return Task.CompletedTask;
-                     }
-                 };
              });
 
             services.AddIdentityCore<User>(opt =>

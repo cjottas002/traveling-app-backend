@@ -27,30 +27,17 @@ namespace TravelingApp.Infrastructure.Services
             }
         }
 
-        public Task SetAsync<T>(string key, T value, double? slidingExpirationMinutes = null, double? absoluteExpirationRelativeToNowMinutes = null)
-        {
-            var slidingTs = slidingExpirationMinutes.HasValue
-                ? TimeSpan.FromMinutes(slidingExpirationMinutes.Value)
-                : (TimeSpan?)null;
-
-            var absoluteTs = absoluteExpirationRelativeToNowMinutes.HasValue
-                ? TimeSpan.FromMinutes(absoluteExpirationRelativeToNowMinutes.Value)
-                : (TimeSpan?)null;
-
-            return SetAsync(key, value, slidingTs, absoluteTs);
-        }
-
-        public async Task SetAsync<T>(string key, T value, TimeSpan? slidingExpiration = null, TimeSpan? absoluteExpirationRelativeToNow = null)
+        public async Task SetAsync<T>(string key, T value, double? slidingExpirationMinutes = null, double? absoluteExpirationRelativeToNowMinutes = null)
         {
             try
             {
                 var options = new DistributedCacheEntryOptions();
 
-                if (slidingExpiration.HasValue)
-                    options.SetSlidingExpiration(slidingExpiration.Value);
+                if (slidingExpirationMinutes.HasValue)
+                    options.SetSlidingExpiration(TimeSpan.FromMinutes(slidingExpirationMinutes.Value));
 
-                if (absoluteExpirationRelativeToNow.HasValue)
-                    options.SetAbsoluteExpiration(absoluteExpirationRelativeToNow.Value);
+                if (absoluteExpirationRelativeToNowMinutes.HasValue)
+                    options.SetAbsoluteExpiration(TimeSpan.FromMinutes(absoluteExpirationRelativeToNowMinutes.Value));
 
                 var data = JsonSerializer.Serialize(value);
                 await cache.SetStringAsync(key, data, options);
@@ -58,18 +45,6 @@ namespace TravelingApp.Infrastructure.Services
             catch (Exception ex)
             {
                 logger.LogWarning(ex, "Redis cache SET failed for key: {Key}", key);
-            }
-        }
-
-        public async Task RemoveAsync(string key)
-        {
-            try
-            {
-                await cache.RemoveAsync(key);
-            }
-            catch (Exception ex)
-            {
-                logger.LogWarning(ex, "Redis cache REMOVE failed for key: {Key}", key);
             }
         }
 

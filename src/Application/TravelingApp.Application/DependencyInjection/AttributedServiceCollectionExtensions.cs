@@ -8,28 +8,22 @@ public static class AttributedServiceCollectionExtensions
 {
     public static IServiceCollection AddAttributedServices(this IServiceCollection services, params string[] friendlyNamePrefixes)
     {
-        return services.AddAttributedServices(friendlyNamePrefixes, excludeFullNames: []);
-    }
-
-    public static IServiceCollection AddAttributedServices(this IServiceCollection services, string[] friendlyNamePrefixes, string[] excludeFullNames)
-    {
         ArgumentNullException.ThrowIfNull(services);
 
         var normalizedPrefixes = NormalizePrefixes(friendlyNamePrefixes);
         if (normalizedPrefixes.Length == 0)
             return services;
 
-        var exclusionSet = new HashSet<string>((excludeFullNames ?? []).Where(name => !string.IsNullOrWhiteSpace(name)), StringComparer.OrdinalIgnoreCase);
         var loadedAssemblies = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
         foreach (var loadedAssembly in AppDomain.CurrentDomain.GetAssemblies())
-            RegisterAttributedTypesFromAssembly(services, loadedAssembly, normalizedPrefixes, loadedAssemblies, exclusionSet);
+            RegisterAttributedTypesFromAssembly(services, loadedAssembly, normalizedPrefixes, loadedAssemblies);
 
-        LoadReferencedAssembliesFromEntryAssembly(services, normalizedPrefixes, loadedAssemblies, exclusionSet);
+        LoadReferencedAssembliesFromEntryAssembly(services, normalizedPrefixes, loadedAssemblies);
         return services;
     }
 
-    private static void LoadReferencedAssembliesFromEntryAssembly(IServiceCollection services, IReadOnlyCollection<string> normalizedPrefixes, ISet<string> loadedAssemblies, ISet<string> exclusionSet)
+    private static void LoadReferencedAssembliesFromEntryAssembly(IServiceCollection services, IReadOnlyCollection<string> normalizedPrefixes, ISet<string> loadedAssemblies)
     {
         var entryAssembly = Assembly.GetEntryAssembly();
         if (entryAssembly is null)
@@ -50,7 +44,7 @@ public static class AttributedServiceCollectionExtensions
             if (assembly is null)
                 continue;
 
-            RegisterAttributedTypesFromAssembly(services, assembly, normalizedPrefixes, loadedAssemblies, exclusionSet);
+            RegisterAttributedTypesFromAssembly(services, assembly, normalizedPrefixes, loadedAssemblies);
 
             foreach (var referencedAssembly in assembly.GetReferencedAssemblies())
             {
@@ -61,7 +55,7 @@ public static class AttributedServiceCollectionExtensions
         }
     }
 
-    private static void RegisterAttributedTypesFromAssembly(IServiceCollection services, Assembly assembly, IReadOnlyCollection<string> normalizedPrefixes, ISet<string> loadedAssemblies, ISet<string> exclusionSet)
+    private static void RegisterAttributedTypesFromAssembly(IServiceCollection services, Assembly assembly, IReadOnlyCollection<string> normalizedPrefixes, ISet<string> loadedAssemblies)
     {
         if (assembly.IsDynamic)
             return;
@@ -81,9 +75,6 @@ public static class AttributedServiceCollectionExtensions
 
             var attribute = implementationType.GetCustomAttribute<AttributedServiceAttribute>(false);
             if (attribute is null)
-                continue;
-
-            if (exclusionSet.Count > 0 && !string.IsNullOrWhiteSpace(implementationType.FullName) && exclusionSet.Contains(implementationType.FullName))
                 continue;
 
             RegisterAttributedType(services, implementationType, attribute);

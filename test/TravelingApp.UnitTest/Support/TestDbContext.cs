@@ -1,6 +1,5 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
-using Microsoft.Extensions.Configuration;
 using TravelingApp.Infrastructure.Context;
 
 namespace TravelingApp.UnitTest.Support
@@ -12,7 +11,6 @@ namespace TravelingApp.UnitTest.Support
             new(new DbContextOptionsBuilder<TravelingAppDbContext>()
                     .UseInMemoryDatabase(databaseName ?? Guid.NewGuid().ToString())
                     .AddInterceptors(interceptors)
-                    .Options,
-                new ConfigurationBuilder().Build());
+                    .Options);
     }
 }

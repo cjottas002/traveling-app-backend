@@ -43,14 +43,14 @@ namespace TravelingApp.UnitTest.Application._Shared.Behaviors
         {
             var behavior = new CachingBehavior<ListUsersQuery, UserResponse>(_cacheServiceMock.Object);
             var cached = new UserResponse { Count = 5 };
-            var query = new ListUsersQuery { PageIndex = 1, PageSize = 10 };
+            ICacheableQuery query = new ListUsersQuery { PageIndex = 1, PageSize = 10 };
 
             _cacheServiceMock.Setup(c => c.GetAsync<UserResponse>(query.CacheKey))
                 .ReturnsAsync(cached);
 
             var nextCalled = false;
             var result = await behavior.Handle(
-                query,
+                (ListUsersQuery)query,
                 (ct) => { nextCalled = true; return Task.FromResult(new UserResponse()); },
                 CancellationToken.None);
 
@@ -62,14 +62,14 @@ namespace TravelingApp.UnitTest.Application._Shared.Behaviors
         public async Task Handle_Should_Execute_And_Cache_When_Cache_Miss()
         {
             var behavior = new CachingBehavior<ListUsersQuery, UserResponse>(_cacheServiceMock.Object);
-            var query = new ListUsersQuery { PageIndex = 1, PageSize = 10 };
+            ICacheableQuery query = new ListUsersQuery { PageIndex = 1, PageSize = 10 };
             var expected = new UserResponse { Count = 3 };
 
             _cacheServiceMock.Setup(c => c.GetAsync<UserResponse>(query.CacheKey))
                 .ReturnsAsync((UserResponse?)null);
 
             var result = await behavior.Handle(
-                query,
+                (ListUsersQuery)query,
                 (ct) => Task.FromResult(expected),
                 CancellationToken.None);
 

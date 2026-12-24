@@ -3,6 +3,7 @@ using Moq;
 using NUnit.Framework;
 using TravelingApp.Application.Features.Destinations.Interfaces;
 using TravelingApp.Application.Features.Destinations.Queries.List;
+using TravelingApp.Application._Shared.Interfaces;
 using TravelingApp.Application._Shared.Models;
 using TravelingApp.Domain.Entities;
 using TravelingApp.UnitTest.Support;
@@ -32,16 +33,21 @@ namespace TravelingApp.UnitTest.Application.Features.Destinations.Queries
         {
             string[] keys =
             [
-                new ListDestinationsQuery().CacheKey,
-                new ListDestinationsQuery { PageIndex = 2 }.CacheKey,
-                new ListDestinationsQuery { PageSize = 50 }.CacheKey,
-                new ListDestinationsQuery { OrderBy = "Name" }.CacheKey,
-                new ListDestinationsQuery { OrderByAsc = false }.CacheKey,
-                new ListDestinationsQuery { Category = "city" }.CacheKey
+                GetCacheKey(new ListDestinationsQuery()),
+                GetCacheKey(new ListDestinationsQuery { PageIndex = 2 }),
+                GetCacheKey(new ListDestinationsQuery { PageSize = 50 }),
+                GetCacheKey(new ListDestinationsQuery { OrderBy = "Name" }),
+                GetCacheKey(new ListDestinationsQuery { OrderByAsc = false }),
+                GetCacheKey(new ListDestinationsQuery { Category = "city" })
             ];
 
             keys.Should().OnlyHaveUniqueItems();
             keys.Should().AllSatisfy(key => key.Should().StartWith("Destinations:"));
+        }
+
+        private static string GetCacheKey(ICacheableQuery query)
+        {
+            return query.CacheKey;
         }
     }
 }

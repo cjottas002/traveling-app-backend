@@ -1,7 +1,6 @@
 using System.Net.Sockets;
 using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
 using NUnit.Framework;
 using TravelingApp.Application._Shared.Models;
 using TravelingApp.Domain.Entities;
@@ -118,7 +117,7 @@ namespace TravelingApp.UnitTest.Infrastructure.Repositories
         public async Task ListAsync_Should_Be_Translatable_To_Sql()
         {
             var options = new DbContextOptionsBuilder<TravelingAppDbContext>().UseNpgsql("Host=127.0.0.1;Port=1;Timeout=1").Options;
-            await using var dbContext = new TravelingAppDbContext(options, new ConfigurationBuilder().Build());
+            await using var dbContext = new TravelingAppDbContext(options);
             var repository = new DestinationRepository(dbContext);
 
             var act = () => repository.ListAsync(new FrameworkRequest { OrderBy = "Name" }, "city", CancellationToken.None);

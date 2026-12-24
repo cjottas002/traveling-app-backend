@@ -1,22 +1,11 @@
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
 using TravelingApp.Domain.Entities;
 
 namespace TravelingApp.Infrastructure.Context
 {
-    public class TravelingAppDbContext(DbContextOptions<TravelingAppDbContext> options, IConfiguration configuration) : IdentityDbContext<User>(options)
+    public class TravelingAppDbContext(DbContextOptions<TravelingAppDbContext> options) : IdentityDbContext<User>(options)
     {
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        {
-            if (optionsBuilder.IsConfigured) return;
-            var connectionString = configuration.GetConnectionString("TravelingAppDbConnection");
-            optionsBuilder.UseNpgsql(connectionString, npgsql =>
-            {
-                npgsql.MigrationsHistoryTable("__EFMigrationsHistory", "TravelingApp");
-            });
-        }
-
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);

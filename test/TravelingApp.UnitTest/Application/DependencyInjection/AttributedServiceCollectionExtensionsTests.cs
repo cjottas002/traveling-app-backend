@@ -32,14 +32,5 @@ namespace TravelingApp.UnitTest.Application.DependencyInjection
         {
             new ServiceCollection().AddAttributedServices(" ").Should().BeEmpty();
         }
-
-        [Test]
-        public void AddAttributedServices_Should_Skip_The_Excluded_Types()
-        {
-            var services = new ServiceCollection()
-                .AddAttributedServices(["TravelingApp"], [typeof(RedisCacheService).FullName!]);
-
-            services.Should().NotContain(d => d.ServiceType == typeof(ICacheService));
-        }
     }
 }

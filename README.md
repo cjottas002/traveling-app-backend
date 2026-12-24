@@ -13,7 +13,7 @@ API REST para la gestion de viajes, desarrollada con .NET 10 y arquitectura Clea
 - Redis (cache distribuido)
 - OpenAPI de ASP.NET Core, Scalar y ReDoc
 - Docker + Docker Compose (Alpine)
-- CI/CD con GitHub Actions
+- Integracion continua con GitHub Actions
 
 ## Estructura del proyecto
 
@@ -30,7 +30,7 @@ test/
   docker-compose.override.yml    Configuracion (puertos, env, volumes, resources)
   .env                           Variables de entorno
 .github/workflows/
-  ci-cd.yml                      Pipeline CI/CD
+  ci-cd.yml                      Compilacion, tests e imagen Docker
 ```
 
 ## Requisitos

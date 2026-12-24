@@ -8,10 +8,6 @@ namespace TravelingApp.Infrastructure.Context.Configurations
     {
         public void Configure(EntityTypeBuilder<User> entity)
         {
-            entity.Property(u => u.IsActive)
-                  .HasColumnType("boolean")
-                  .HasDefaultValue(false);
-
             entity.Property(u => u.UpdatedAt)
                   .HasColumnType("timestamptz");
 

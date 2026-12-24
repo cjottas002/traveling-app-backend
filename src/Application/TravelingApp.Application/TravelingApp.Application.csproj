@@ -7,12 +7,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Remove="Request\Account\Request\**" />
-    <EmbeddedResource Remove="Request\Account\Request\**" />
-    <None Remove="Request\Account\Request\**" />
-  </ItemGroup>
-
-  <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
 

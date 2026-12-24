@@ -1,0 +1,13 @@
+**/bin/
+**/obj/
+**/.DS_Store
+.git/
+.github/
+.idea/
+.vs/
+.vscode/
+.claude/
+.deploy/
+test/
+*.md
+*.user

@@ -25,7 +25,6 @@ using (var scope = app.Services.CreateScope())
 }
 
 app.UseMiddleware<ValidationExceptionMiddleware>();
-app.UseStaticFiles();
 
 app.UseCors("AllowAllOrigins");
 
