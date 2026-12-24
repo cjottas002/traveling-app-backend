@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using TravelingApp.Application.DependencyInjection;
 using TravelingApp.Application.Features.Destinations.Interfaces;
-using TravelingApp.Application.Models;
+using TravelingApp.Application._Shared.Models;
 using TravelingApp.Domain.Entities;
 using TravelingApp.Infrastructure.Context;
 using TravelingApp.Infrastructure.Extensions;
@@ -39,9 +39,12 @@ namespace TravelingApp.Infrastructure.Repositories
 
         private static IQueryable<Destination> FilterByCategory(IQueryable<Destination> destinations, string? category)
         {
-            if (string.IsNullOrWhiteSpace(category)) return destinations;
+            if (string.IsNullOrWhiteSpace(category))
+                return destinations;
 
-            var normalizedCategory = category.ToLower();
+            var normalizedCategory = category.ToLowerInvariant();
+
+            // Entity Framework no traduce a SQL las comparaciones con StringComparison ni ToLowerInvariant.
             return destinations.Where(d => d.Category.ToLower() == normalizedCategory);
         }
     }

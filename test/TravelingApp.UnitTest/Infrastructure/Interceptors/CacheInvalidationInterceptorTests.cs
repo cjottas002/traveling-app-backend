@@ -1,6 +1,6 @@
 using Moq;
 using NUnit.Framework;
-using TravelingApp.Application.Abstractions;
+using TravelingApp.Application._Shared.Interfaces;
 using TravelingApp.Infrastructure.Context;
 using TravelingApp.Infrastructure.Interceptors;
 using TravelingApp.UnitTest.Support;

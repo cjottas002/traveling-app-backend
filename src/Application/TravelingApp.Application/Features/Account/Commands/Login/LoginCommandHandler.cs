@@ -6,9 +6,9 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.JsonWebTokens;
 using Microsoft.IdentityModel.Tokens;
-using TravelingApp.Application.Models;
+using TravelingApp.Application.Features.Account.Configuration;
 using TravelingApp.Application.Features.Account.Dtos;
-using TravelingApp.Application.Configuration;
+using TravelingApp.Application._Shared.Models;
 using TravelingApp.Domain.Entities;
 
 namespace TravelingApp.Application.Features.Account.Commands.Login
@@ -63,7 +63,6 @@ namespace TravelingApp.Application.Features.Account.Commands.Login
             claims[ClaimTypes.Role] = roles.ToList();
 
             var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_jwt.Key!));
-
             var descriptor = new SecurityTokenDescriptor
             {
                 Issuer = _jwt.Issuer,

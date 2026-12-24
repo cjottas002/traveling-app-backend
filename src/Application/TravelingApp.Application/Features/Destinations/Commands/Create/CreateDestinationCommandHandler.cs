@@ -4,7 +4,7 @@ using MediatR;
 using Microsoft.AspNetCore.Http;
 using TravelingApp.Application.Features.Destinations.Dtos;
 using TravelingApp.Application.Features.Destinations.Interfaces;
-using TravelingApp.Application.Models;
+using TravelingApp.Application._Shared.Models;
 using TravelingApp.Domain.Entities;
 
 namespace TravelingApp.Application.Features.Destinations.Commands.Create

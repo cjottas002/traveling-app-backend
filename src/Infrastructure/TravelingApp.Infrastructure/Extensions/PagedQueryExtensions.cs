@@ -1,6 +1,5 @@
 using Microsoft.EntityFrameworkCore;
-using TravelingApp.Application.Extensions;
-using TravelingApp.Application.Models;
+using TravelingApp.Application._Shared.Models;
 
 namespace TravelingApp.Infrastructure.Extensions
 {

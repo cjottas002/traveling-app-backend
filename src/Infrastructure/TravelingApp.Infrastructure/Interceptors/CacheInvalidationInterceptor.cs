@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
-using TravelingApp.Application.Abstractions;
+using TravelingApp.Application._Shared.Interfaces;
 
 namespace TravelingApp.Infrastructure.Interceptors
 {

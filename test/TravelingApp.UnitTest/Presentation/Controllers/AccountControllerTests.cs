@@ -8,7 +8,7 @@ using TravelingApp.Api.Controllers;
 using TravelingApp.Application.Features.Account.Commands.Login;
 using TravelingApp.Application.Features.Account.Commands.Register;
 using TravelingApp.Application.Features.Account.Dtos;
-using TravelingApp.Application.Models;
+using TravelingApp.Application._Shared.Models;
 
 namespace TravelingApp.UnitTest.Presentation.Controllers
 {

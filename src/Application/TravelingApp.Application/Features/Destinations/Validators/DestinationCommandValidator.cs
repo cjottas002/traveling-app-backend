@@ -1,5 +1,6 @@
 using FluentValidation;
 using TravelingApp.Application.Features.Destinations.Interfaces;
+using TravelingApp.Domain.Constants;
 
 namespace TravelingApp.Application.Features.Destinations.Validators
 {
@@ -7,8 +8,6 @@ namespace TravelingApp.Application.Features.Destinations.Validators
     public abstract class DestinationCommandValidator<TCommand> : AbstractValidator<TCommand>
         where TCommand : IDestinationCommand
     {
-        private static readonly string[] ValidCategories = ["beach", "mountain", "city", "nature"];
-
         protected DestinationCommandValidator()
         {
             RuleFor(x => x.Name)
@@ -24,8 +23,8 @@ namespace TravelingApp.Application.Features.Destinations.Validators
             RuleFor(x => x.Category)
                 .NotEmpty()
                 .WithMessage("La categoría es obligatoria")
-                .Must(c => ValidCategories.Contains(c.ToLowerInvariant()))
-                .WithMessage("Categoría debe ser: beach, mountain, city o nature");
+                .Must(c => DestinationCategories.All.Contains(c.ToLowerInvariant()))
+                .WithMessage($"Categoría debe ser: {string.Join(", ", DestinationCategories.All)}");
 
             RuleFor(x => x.Description)
                 .MaximumLength(2000);

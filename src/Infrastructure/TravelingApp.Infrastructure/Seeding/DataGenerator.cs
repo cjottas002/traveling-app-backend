@@ -1,7 +1,6 @@
 using Microsoft.AspNetCore.Identity;
-using TravelingApp.Application.Abstractions;
-using TravelingApp.Application.Constants;
 using TravelingApp.Application.DependencyInjection;
+using TravelingApp.Domain.Constants;
 using TravelingApp.Domain.Entities;
 using TravelingApp.Infrastructure.Context;
 
@@ -16,17 +15,17 @@ namespace TravelingApp.Infrastructure.Seeding
 
             var roles = new List<IdentityRole>
             {
-                new() { Id = "47cab13e-ff81-4f9f-b040-7c4994bef9d3", Name = AppConstant.RolAdmin, NormalizedName = AppConstant.RolAdmin.ToUpper() },
-                new() { Id = "e0d547ff-3c97-4c0d-a03b-d9613509b4af", Name = AppConstant.RolCustomer, NormalizedName = AppConstant.RolCustomer.ToUpper() },
-                new() { Id = "820c2aa2-f18d-4eba-b1d6-687537cc0eba", Name = AppConstant.RolSupplier, NormalizedName = AppConstant.RolSupplier.ToUpper() },
+                new() { Id = "47cab13e-ff81-4f9f-b040-7c4994bef9d3", Name = Roles.Admin, NormalizedName = Roles.Admin.ToUpper() },
+                new() { Id = "e0d547ff-3c97-4c0d-a03b-d9613509b4af", Name = Roles.Customer, NormalizedName = Roles.Customer.ToUpper() },
+                new() { Id = "820c2aa2-f18d-4eba-b1d6-687537cc0eba", Name = Roles.Supplier, NormalizedName = Roles.Supplier.ToUpper() },
             };
 
             await context.Roles.AddRangeAsync(roles);
 
             var users = new List<(string idusuario, string username, string email, string password, string role)>
             {
-                ("1234567A", "admin", "admin@test.com", "Admin123!", AppConstant.RolAdmin),
-                ("1234567B", "customer1", "customer1@test.com", "Customer1!", AppConstant.RolCustomer)
+                ("1234567A", "admin", "admin@test.com", "Admin123!", Roles.Admin),
+                ("1234567B", "customer1", "customer1@test.com", "Customer1!", Roles.Customer)
             };
 
             foreach (var (idusuario, username, email, password, role) in users)
@@ -65,7 +64,7 @@ namespace TravelingApp.Infrastructure.Seeding
                     Description = "Hermosas playas de arena blanca y aguas turquesa en la Riviera Maya",
                     Country = "México",
                     ImageUrl = "https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?w=800",
-                    Category = "beach",
+                    Category = DestinationCategories.Beach,
                     CreatedBy = "1234567A"
                 },
                 new()
@@ -75,7 +74,7 @@ namespace TravelingApp.Infrastructure.Seeding
                     Description = "Montañas nevadas espectaculares con vistas panorámicas",
                     Country = "Suiza",
                     ImageUrl = "https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=800",
-                    Category = "mountain",
+                    Category = DestinationCategories.Mountain,
                     CreatedBy = "1234567A"
                 },
                 new()
@@ -85,7 +84,7 @@ namespace TravelingApp.Infrastructure.Seeding
                     Description = "La ciudad más vibrante de Asia, mezcla perfecta de tradición y modernidad",
                     Country = "Japón",
                     ImageUrl = "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=800",
-                    Category = "city",
+                    Category = DestinationCategories.City,
                     CreatedBy = "1234567A"
                 },
                 new()
@@ -95,7 +94,7 @@ namespace TravelingApp.Infrastructure.Seeding
                     Description = "La selva tropical más grande del mundo, biodiversidad única",
                     Country = "Brasil",
                     ImageUrl = "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=800",
-                    Category = "nature",
+                    Category = DestinationCategories.Nature,
                     CreatedBy = "1234567A"
                 }
             };

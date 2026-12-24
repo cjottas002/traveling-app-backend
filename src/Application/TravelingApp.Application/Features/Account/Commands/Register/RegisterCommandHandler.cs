@@ -1,9 +1,9 @@
 using System.ComponentModel.DataAnnotations;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
-using TravelingApp.Application.Constants;
-using TravelingApp.Application.Models;
 using TravelingApp.Application.Features.Account.Dtos;
+using TravelingApp.Application._Shared.Models;
+using TravelingApp.Domain.Constants;
 using TravelingApp.Domain.Entities;
 
 namespace TravelingApp.Application.Features.Account.Commands.Register
@@ -33,7 +33,7 @@ namespace TravelingApp.Application.Features.Account.Commands.Register
                 };
             }
 
-            await userManager.AddToRoleAsync(user, AppConstant.RolCustomer);
+            await userManager.AddToRoleAsync(user, Roles.Customer);
 
             return new FrameworkResponse<RegisterDto>
             {

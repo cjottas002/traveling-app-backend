@@ -1,5 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using TravelingApp.Application.Models;
+using TravelingApp.Application._Shared.Models;
 
 namespace TravelingApp.Api.Middleware
 {

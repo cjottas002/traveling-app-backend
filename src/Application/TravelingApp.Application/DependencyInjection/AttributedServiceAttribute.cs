@@ -1,12 +1,11 @@
 using Microsoft.Extensions.DependencyInjection;
-using TravelingApp.Application.Extensions;
 
 namespace TravelingApp.Application.DependencyInjection;
 
 [AttributeUsage(AttributeTargets.Class, Inherited = false)]
 public abstract class AttributedServiceAttribute(ServiceLifetime lifetime) : Attribute
 {
-    public ServiceLifetime Lifetime { get; } = lifetime.ValidateArgument();
+    public ServiceLifetime Lifetime { get; } = lifetime;
     public Type? Interface { get; set; }
     public Type[] ExtraInterfaces { get; set; } = [];
 }

@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using TravelingApp.Application.DependencyInjection;
 using TravelingApp.Application.Features.Users.Interfaces;
-using TravelingApp.Application.Models;
+using TravelingApp.Application._Shared.Models;
 using TravelingApp.Domain.Entities;
 using TravelingApp.Infrastructure.Context;
 using TravelingApp.Infrastructure.Extensions;

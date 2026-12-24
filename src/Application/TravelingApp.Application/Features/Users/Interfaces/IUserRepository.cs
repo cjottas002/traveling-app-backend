@@ -1,4 +1,4 @@
-using TravelingApp.Application.Models;
+using TravelingApp.Application._Shared.Models;
 using TravelingApp.Domain.Entities;
 
 namespace TravelingApp.Application.Features.Users.Interfaces

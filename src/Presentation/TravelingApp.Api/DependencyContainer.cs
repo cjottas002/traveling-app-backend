@@ -6,15 +6,15 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
 using System.Security.Claims;
 using System.Text;
-using TravelingApp.Domain.Entities;
-using TravelingApp.Infrastructure.DependencyInjection;
-using TravelingApp.Infrastructure.Context;
-using TravelingApp.Application.Configuration;
-using TravelingApp.Application.Behaviors;
-using TravelingApp.Application.Extensions;
-using FluentValidation;
+using TravelingApp.Application.DependencyInjection;
 using TravelingApp.Application.Features.Account.Commands.Login;
+using TravelingApp.Application.Features.Account.Configuration;
 using TravelingApp.Application.Features.Users.Queries.ListUsers;
+using TravelingApp.Application._Shared.Behaviors;
+using TravelingApp.Domain.Entities;
+using TravelingApp.Infrastructure.Context;
+using TravelingApp.Infrastructure.DependencyInjection;
+using FluentValidation;
 
 namespace TravelingApp.Api
 {
@@ -29,8 +29,6 @@ namespace TravelingApp.Api
                 options.Configuration = configuration.GetConnectionString("RedisDbConnection") ?? "localhost:6379";
                 options.InstanceName = $"TravelingApp.Cache:{configuration["ASPNETCORE_ENVIRONMENT"]}:";
             });
-
-            services.Configure<RedisOptions>(configuration.GetSection(RedisOptions.SectionName));
 
             services.AddHttpContextAccessor();
             services.AddControllers();

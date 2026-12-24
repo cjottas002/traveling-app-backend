@@ -1,6 +1,9 @@
+using System.Net.Sockets;
 using FluentAssertions;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using NUnit.Framework;
-using TravelingApp.Application.Models;
+using TravelingApp.Application._Shared.Models;
 using TravelingApp.Domain.Entities;
 using TravelingApp.Infrastructure.Context;
 using TravelingApp.Infrastructure.Repositories;
@@ -87,6 +90,23 @@ namespace TravelingApp.UnitTest.Infrastructure.Repositories
 
             result.Total.Should().Be(2);
             result.Items.Select(d => d.Name).Should().Equal("B", "C");
+        }
+
+        /// <summary>
+        /// La base en memoria acepta consultas que PostgreSQL no puede ejecutar. Aquí se usa el proveedor real sin servidor:
+        /// la consulta debe traducirse a SQL y fallar solo al conectar.
+        /// </summary>
+        [Test]
+        public async Task ListAsync_Should_Be_Translatable_To_Sql()
+        {
+            var options = new DbContextOptionsBuilder<TravelingAppDbContext>().UseNpgsql("Host=127.0.0.1;Port=1;Timeout=1").Options;
+            await using var dbContext = new TravelingAppDbContext(options, new ConfigurationBuilder().Build());
+            var repository = new DestinationRepository(dbContext);
+
+            var act = () => repository.ListAsync(new FrameworkRequest { OrderBy = "Name" }, "city", CancellationToken.None);
+
+            var exception = (await act.Should().ThrowAsync<Exception>()).Which;
+            exception.GetBaseException().Should().BeOfType<SocketException>();
         }
 
         private async Task StoreAsync(params Destination[] destinations)

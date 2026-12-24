@@ -1,6 +1,6 @@
 using FluentAssertions;
 using NUnit.Framework;
-using TravelingApp.Application.Models;
+using TravelingApp.Application._Shared.Models;
 using TravelingApp.Domain.Entities;
 using TravelingApp.Infrastructure.Repositories;
 using TravelingApp.UnitTest.Support;

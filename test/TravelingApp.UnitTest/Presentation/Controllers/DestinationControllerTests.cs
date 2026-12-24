@@ -12,7 +12,7 @@ using TravelingApp.Application.Features.Destinations.Commands.Delete;
 using TravelingApp.Application.Features.Destinations.Commands.Update;
 using TravelingApp.Application.Features.Destinations.Dtos;
 using TravelingApp.Application.Features.Destinations.Queries.GetById;
-using TravelingApp.Application.Models;
+using TravelingApp.Application._Shared.Models;
 
 namespace TravelingApp.UnitTest.Presentation.Controllers
 {

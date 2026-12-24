@@ -2,8 +2,8 @@ using Microsoft.Extensions.Caching.Distributed;
 using Microsoft.Extensions.Logging;
 using StackExchange.Redis;
 using System.Text.Json;
-using TravelingApp.Application.Abstractions;
 using TravelingApp.Application.DependencyInjection;
+using TravelingApp.Application._Shared.Interfaces;
 
 namespace TravelingApp.Infrastructure.Services
 {

@@ -4,8 +4,8 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Options;
 using Moq;
 using NUnit.Framework;
-using TravelingApp.Application.Configuration;
 using TravelingApp.Application.Features.Account.Commands.Login;
+using TravelingApp.Application.Features.Account.Configuration;
 using TravelingApp.Domain.Entities;
 
 namespace TravelingApp.UnitTest.Application.Features.Account.Commands

@@ -3,7 +3,7 @@ using Moq;
 using NUnit.Framework;
 using TravelingApp.Application.Features.Destinations.Interfaces;
 using TravelingApp.Application.Features.Destinations.Queries.List;
-using TravelingApp.Application.Models;
+using TravelingApp.Application._Shared.Models;
 using TravelingApp.Domain.Entities;
 using TravelingApp.UnitTest.Support;
 

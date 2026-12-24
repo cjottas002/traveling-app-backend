@@ -3,7 +3,7 @@ using AutoMapper;
 using MediatR;
 using TravelingApp.Application.Features.Destinations.Dtos;
 using TravelingApp.Application.Features.Destinations.Interfaces;
-using TravelingApp.Application.Models;
+using TravelingApp.Application._Shared.Models;
 
 namespace TravelingApp.Application.Features.Destinations.Queries.GetById
 {

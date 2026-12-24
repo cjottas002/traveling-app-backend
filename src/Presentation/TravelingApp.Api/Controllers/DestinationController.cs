@@ -6,6 +6,7 @@ using TravelingApp.Application.Features.Destinations.Commands.Delete;
 using TravelingApp.Application.Features.Destinations.Commands.Update;
 using TravelingApp.Application.Features.Destinations.Queries.GetById;
 using TravelingApp.Application.Features.Destinations.Queries.List;
+using TravelingApp.Domain.Constants;
 
 namespace TravelingApp.Api.Controllers
 {
@@ -28,7 +29,7 @@ namespace TravelingApp.Api.Controllers
         }
 
         [HttpPost]
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = Roles.Admin)]
         public async Task<IActionResult> Create([FromBody] CreateDestinationCommand request)
         {
             var result = await mediator.Send(request);
@@ -36,7 +37,7 @@ namespace TravelingApp.Api.Controllers
         }
 
         [HttpPut]
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = Roles.Admin)]
         public async Task<IActionResult> Update([FromBody] UpdateDestinationCommand request)
         {
             var result = await mediator.Send(request);
@@ -44,7 +45,7 @@ namespace TravelingApp.Api.Controllers
         }
 
         [HttpDelete("{id:guid}")]
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = Roles.Admin)]
         public async Task<IActionResult> Delete(Guid id)
         {
             var result = await mediator.Send(new DeleteDestinationCommand { Id = id });
