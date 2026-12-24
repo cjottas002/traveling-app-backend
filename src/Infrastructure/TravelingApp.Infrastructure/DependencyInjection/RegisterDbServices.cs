@@ -5,7 +5,7 @@ using StackExchange.Redis;
 using TravelingApp.Infrastructure.Context;
 using TravelingApp.Infrastructure.Interceptors;
 
-namespace TravelingApp.Infrastructure
+namespace TravelingApp.Infrastructure.DependencyInjection
 {
     public static class RegisterDbService
     {

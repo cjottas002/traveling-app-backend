@@ -1,5 +1,7 @@
 using FluentAssertions;
+using Moq;
 using NUnit.Framework;
+using TravelingApp.Application.Features.Destinations.Interfaces;
 using TravelingApp.Application.Features.Destinations.Queries.GetById;
 using TravelingApp.UnitTest.Support;
 
@@ -8,28 +10,21 @@ namespace TravelingApp.UnitTest.Application.Features.Destinations.Queries
     [TestFixture]
     public class GetDestinationByIdQueryHandlerTests
     {
-        private TestDbContext _dbContext = null!;
+        private Mock<IDestinationRepository> _repository = null!;
         private GetDestinationByIdQueryHandler _handler = null!;
 
         [SetUp]
         public void Setup()
         {
-            _dbContext = TestDbContext.Create();
-            _handler = new GetDestinationByIdQueryHandler(_dbContext, TestMapper.Create());
-        }
-
-        [TearDown]
-        public void TearDown()
-        {
-            _dbContext.Dispose();
+            _repository = new Mock<IDestinationRepository>();
+            _handler = new GetDestinationByIdQueryHandler(_repository.Object, TestMapper.Create());
         }
 
         [Test]
         public async Task Handle_Should_Return_The_Requested_Destination()
         {
             var destination = DestinationMother.Create("Bergen");
-            _dbContext.Destinations.AddRange(destination, DestinationMother.Create("Oslo"));
-            await _dbContext.SaveChangesAsync();
+            _repository.Setup(r => r.GetByIdAsync(destination.Id, It.IsAny<CancellationToken>())).ReturnsAsync(destination);
 
             var result = await _handler.Handle(new GetDestinationByIdQuery { Id = destination.Id }, CancellationToken.None);
 

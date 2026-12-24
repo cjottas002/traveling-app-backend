@@ -1,15 +1,18 @@
 using Microsoft.EntityFrameworkCore;
-using TravelingApp.Application.Abstractions;
-using TravelingApp.Domain.Entities;
+using Microsoft.EntityFrameworkCore.Diagnostics;
+using Microsoft.Extensions.Configuration;
+using TravelingApp.Infrastructure.Context;
 
 namespace TravelingApp.UnitTest.Support
 {
-    internal class TestDbContext(DbContextOptions<TestDbContext> options) : DbContext(options), IAppDbContext
+    /// <summary>Crea el contexto real sobre una base de datos en memoria, distinta en cada llamada salvo que se indique su nombre.</summary>
+    internal static class TestDbContext
     {
-        public DbSet<User> Users { get; set; }
-        public DbSet<Destination> Destinations { get; set; }
-
-        public static TestDbContext Create() =>
-            new(new DbContextOptionsBuilder<TestDbContext>().UseInMemoryDatabase(Guid.NewGuid().ToString()).Options);
+        public static TravelingAppDbContext Create(string? databaseName = null, params IInterceptor[] interceptors) =>
+            new(new DbContextOptionsBuilder<TravelingAppDbContext>()
+                    .UseInMemoryDatabase(databaseName ?? Guid.NewGuid().ToString())
+                    .AddInterceptors(interceptors)
+                    .Options,
+                new ConfigurationBuilder().Build());
     }
 }

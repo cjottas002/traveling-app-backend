@@ -1,7 +1,7 @@
-using Microsoft.EntityFrameworkCore;
 using Moq;
 using NUnit.Framework;
 using TravelingApp.Application.Abstractions;
+using TravelingApp.Infrastructure.Context;
 using TravelingApp.Infrastructure.Interceptors;
 using TravelingApp.UnitTest.Support;
 
@@ -11,16 +11,13 @@ namespace TravelingApp.UnitTest.Infrastructure.Interceptors
     public class CacheInvalidationInterceptorTests
     {
         private Mock<ICacheService> _cacheService = null!;
-        private TestDbContext _dbContext = null!;
+        private TravelingAppDbContext _dbContext = null!;
 
         [SetUp]
         public void Setup()
         {
             _cacheService = new Mock<ICacheService>();
-            _dbContext = new TestDbContext(new DbContextOptionsBuilder<TestDbContext>()
-                .UseInMemoryDatabase(Guid.NewGuid().ToString())
-                .AddInterceptors(new CacheInvalidationInterceptor(_cacheService.Object))
-                .Options);
+            _dbContext = TestDbContext.Create(null, new CacheInvalidationInterceptor(_cacheService.Object));
         }
 
         [TearDown]

@@ -1,32 +1,20 @@
 using AutoMapper;
 using MediatR;
-using Microsoft.EntityFrameworkCore;
-using TravelingApp.Application.Abstractions;
 using TravelingApp.Application.Features.Users.Dtos;
-using TravelingApp.Application.Extensions;
-using TravelingApp.Domain.Entities;
+using TravelingApp.Application.Features.Users.Interfaces;
 
 namespace TravelingApp.Application.Features.Users.Queries.ListUsers
 {
-    public class ListUsersQueryHandler(IAppDbContext dbContext, IMapper mapper)
-        : IRequestHandler<ListUsersQuery, UserResponse>
+    public class ListUsersQueryHandler(IUserRepository userRepository, IMapper mapper) : IRequestHandler<ListUsersQuery, UserResponse>
     {
         public async Task<UserResponse> Handle(ListUsersQuery request, CancellationToken cancellationToken)
         {
-            IQueryable<User> query = dbContext.Users.AsNoTracking();
-
-            var total = await query.CountAsync(cancellationToken);
-
-            var users = await query
-                .Page(request.PageSize, request.PageIndex, request.OrderBy!, request.OrderByAsc)
-                .ToListAsync(cancellationToken);
-
-            var dtos = mapper.Map<List<UserDto>>(users);
+            var users = await userRepository.ListAsync(request, cancellationToken);
 
             return new UserResponse
             {
-                Data = dtos,
-                Count = total
+                Data = mapper.Map<List<UserDto>>(users.Items),
+                Count = users.Total
             };
         }
     }

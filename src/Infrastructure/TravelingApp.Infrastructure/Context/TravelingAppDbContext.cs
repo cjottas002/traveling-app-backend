@@ -1,12 +1,11 @@
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
-using TravelingApp.Application.Abstractions;
 using TravelingApp.Domain.Entities;
 
 namespace TravelingApp.Infrastructure.Context
 {
-    public class TravelingAppDbContext(DbContextOptions<TravelingAppDbContext> options, IConfiguration configuration) : IdentityDbContext<User>(options), IAppDbContext
+    public class TravelingAppDbContext(DbContextOptions<TravelingAppDbContext> options, IConfiguration configuration) : IdentityDbContext<User>(options)
     {
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {

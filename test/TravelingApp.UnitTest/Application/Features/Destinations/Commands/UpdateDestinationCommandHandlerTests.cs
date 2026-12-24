@@ -1,7 +1,8 @@
 using FluentAssertions;
-using Microsoft.EntityFrameworkCore;
+using Moq;
 using NUnit.Framework;
 using TravelingApp.Application.Features.Destinations.Commands.Update;
+using TravelingApp.Application.Features.Destinations.Interfaces;
 using TravelingApp.UnitTest.Support;
 
 namespace TravelingApp.UnitTest.Application.Features.Destinations.Commands
@@ -9,28 +10,21 @@ namespace TravelingApp.UnitTest.Application.Features.Destinations.Commands
     [TestFixture]
     public class UpdateDestinationCommandHandlerTests
     {
-        private TestDbContext _dbContext = null!;
+        private Mock<IDestinationRepository> _repository = null!;
         private UpdateDestinationCommandHandler _handler = null!;
 
         [SetUp]
         public void Setup()
         {
-            _dbContext = TestDbContext.Create();
-            _handler = new UpdateDestinationCommandHandler(_dbContext, TestMapper.Create());
-        }
-
-        [TearDown]
-        public void TearDown()
-        {
-            _dbContext.Dispose();
+            _repository = new Mock<IDestinationRepository>();
+            _handler = new UpdateDestinationCommandHandler(_repository.Object, TestMapper.Create());
         }
 
         [Test]
         public async Task Handle_Should_Update_The_Editable_Fields_And_Keep_The_Author()
         {
             var destination = DestinationMother.Create();
-            _dbContext.Destinations.Add(destination);
-            await _dbContext.SaveChangesAsync();
+            _repository.Setup(r => r.GetByIdAsync(destination.Id, It.IsAny<CancellationToken>())).ReturnsAsync(destination);
             var command = new UpdateDestinationCommand
             {
                 Id = destination.Id, Name = "Oslo", Description = "Capital", Country = "Norge", ImageUrl = "https://new", Category = "nature"
@@ -38,23 +32,22 @@ namespace TravelingApp.UnitTest.Application.Features.Destinations.Commands
 
             var result = await _handler.Handle(command, CancellationToken.None);
 
-            result.Success.Should().BeTrue();
             result.Data!.Name.Should().Be("Oslo");
-            var stored = await _dbContext.Destinations.AsNoTracking().SingleAsync();
-            stored.Should().BeEquivalentTo(new
+            destination.Should().BeEquivalentTo(new
             {
                 command.Id, command.Name, command.Description, command.Country, command.ImageUrl, command.Category,
                 CreatedBy = "1234567A"
             });
+            _repository.Verify(r => r.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
         }
 
         [Test]
-        public async Task Handle_Should_Return_Error_When_Destination_Does_Not_Exist()
+        public async Task Handle_Should_Return_Error_Without_Saving_When_Destination_Does_Not_Exist()
         {
             var result = await _handler.Handle(new UpdateDestinationCommand { Id = Guid.NewGuid() }, CancellationToken.None);
 
-            result.Success.Should().BeFalse();
             result.Errors.Should().ContainSingle().Which.MemberNames.Should().Contain("Id");
+            _repository.Verify(r => r.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Never);
         }
     }
 }

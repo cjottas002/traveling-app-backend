@@ -1,18 +1,15 @@
 using System.ComponentModel.DataAnnotations;
 using MediatR;
-using Microsoft.EntityFrameworkCore;
-using TravelingApp.Application.Abstractions;
+using TravelingApp.Application.Features.Destinations.Interfaces;
 using TravelingApp.Application.Models;
 
 namespace TravelingApp.Application.Features.Destinations.Commands.Delete
 {
-    public class DeleteDestinationCommandHandler(IAppDbContext dbContext)
-        : IRequestHandler<DeleteDestinationCommand, FrameworkResponse<ResponseDto>>
+    public class DeleteDestinationCommandHandler(IDestinationRepository destinationRepository) : IRequestHandler<DeleteDestinationCommand, FrameworkResponse<ResponseDto>>
     {
         public async Task<FrameworkResponse<ResponseDto>> Handle(DeleteDestinationCommand request, CancellationToken cancellationToken)
         {
-            var destination = await dbContext.Destinations
-                .FirstOrDefaultAsync(d => d.Id == request.Id, cancellationToken);
+            var destination = await destinationRepository.GetByIdAsync(request.Id, cancellationToken);
 
             if (destination == null)
             {
@@ -22,8 +19,8 @@ namespace TravelingApp.Application.Features.Destinations.Commands.Delete
                 };
             }
 
-            dbContext.Destinations.Remove(destination);
-            await dbContext.SaveChangesAsync(cancellationToken);
+            destinationRepository.Remove(destination);
+            await destinationRepository.SaveChangesAsync(cancellationToken);
 
             return new FrameworkResponse<ResponseDto>
             {

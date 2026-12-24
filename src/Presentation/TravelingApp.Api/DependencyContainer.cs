@@ -7,9 +7,8 @@ using Microsoft.OpenApi;
 using System.Security.Claims;
 using System.Text;
 using TravelingApp.Domain.Entities;
-using TravelingApp.Infrastructure;
+using TravelingApp.Infrastructure.DependencyInjection;
 using TravelingApp.Infrastructure.Context;
-using TravelingApp.Application.Abstractions;
 using TravelingApp.Application.Configuration;
 using TravelingApp.Application.Behaviors;
 using TravelingApp.Application.Extensions;
@@ -73,8 +72,6 @@ namespace TravelingApp.Api
             });
 
             services.RegisterDbServices(configuration);
-
-            services.AddScoped<IAppDbContext>(sp => sp.GetRequiredService<TravelingAppDbContext>());
 
             services.AddCors(options =>
             {

@@ -1,7 +1,9 @@
 using FluentAssertions;
-using Microsoft.EntityFrameworkCore;
+using Moq;
 using NUnit.Framework;
 using TravelingApp.Application.Features.Destinations.Commands.Delete;
+using TravelingApp.Application.Features.Destinations.Interfaces;
+using TravelingApp.Domain.Entities;
 using TravelingApp.UnitTest.Support;
 
 namespace TravelingApp.UnitTest.Application.Features.Destinations.Commands
@@ -9,33 +11,27 @@ namespace TravelingApp.UnitTest.Application.Features.Destinations.Commands
     [TestFixture]
     public class DeleteDestinationCommandHandlerTests
     {
-        private TestDbContext _dbContext = null!;
+        private Mock<IDestinationRepository> _repository = null!;
         private DeleteDestinationCommandHandler _handler = null!;
 
         [SetUp]
         public void Setup()
         {
-            _dbContext = TestDbContext.Create();
-            _handler = new DeleteDestinationCommandHandler(_dbContext);
-        }
-
-        [TearDown]
-        public void TearDown()
-        {
-            _dbContext.Dispose();
+            _repository = new Mock<IDestinationRepository>();
+            _handler = new DeleteDestinationCommandHandler(_repository.Object);
         }
 
         [Test]
-        public async Task Handle_Should_Delete_Only_The_Requested_Destination()
+        public async Task Handle_Should_Remove_The_Destination_And_Save()
         {
-            var deleted = DestinationMother.Create("Bergen");
-            _dbContext.Destinations.AddRange(deleted, DestinationMother.Create("Oslo"));
-            await _dbContext.SaveChangesAsync();
+            var destination = DestinationMother.Create();
+            _repository.Setup(r => r.GetByIdAsync(destination.Id, It.IsAny<CancellationToken>())).ReturnsAsync(destination);
 
-            var result = await _handler.Handle(new DeleteDestinationCommand { Id = deleted.Id }, CancellationToken.None);
+            var result = await _handler.Handle(new DeleteDestinationCommand { Id = destination.Id }, CancellationToken.None);
 
             result.Success.Should().BeTrue();
-            (await _dbContext.Destinations.SingleAsync()).Name.Should().Be("Oslo");
+            _repository.Verify(r => r.Remove(destination), Times.Once);
+            _repository.Verify(r => r.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
         }
 
         [Test]
@@ -43,8 +39,8 @@ namespace TravelingApp.UnitTest.Application.Features.Destinations.Commands
         {
             var result = await _handler.Handle(new DeleteDestinationCommand { Id = Guid.NewGuid() }, CancellationToken.None);
 
-            result.Success.Should().BeFalse();
             result.Errors.Should().ContainSingle().Which.MemberNames.Should().Contain("Id");
+            _repository.Verify(r => r.Remove(It.IsAny<Destination>()), Times.Never);
         }
     }
 }

@@ -5,7 +5,7 @@ using TravelingApp.Application.DependencyInjection;
 using TravelingApp.Domain.Entities;
 using TravelingApp.Infrastructure.Context;
 
-namespace TravelingApp.Infrastructure
+namespace TravelingApp.Infrastructure.Seeding
 {
     [ScopedService(typeof(IDataSeeder))]
     public class DataGenerator(TravelingAppDbContext context, UserManager<User> userManager, RoleManager<IdentityRole> roleManager) : IDataSeeder

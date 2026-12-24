@@ -5,10 +5,10 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using NUnit.Framework;
 using TravelingApp.Domain.Entities;
-using TravelingApp.Infrastructure;
 using TravelingApp.Infrastructure.Context;
+using TravelingApp.Infrastructure.Seeding;
 
-namespace TravelingApp.UnitTest.Infrastructure
+namespace TravelingApp.UnitTest.Infrastructure.Seeding
 {
     [TestFixture]
     public class DataGeneratorTests

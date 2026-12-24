@@ -3,7 +3,10 @@ using Microsoft.Extensions.DependencyInjection;
 using NUnit.Framework;
 using TravelingApp.Application.Abstractions;
 using TravelingApp.Application.Extensions;
-using TravelingApp.Infrastructure;
+using TravelingApp.Application.Features.Destinations.Interfaces;
+using TravelingApp.Application.Features.Users.Interfaces;
+using TravelingApp.Infrastructure.Repositories;
+using TravelingApp.Infrastructure.Seeding;
 using TravelingApp.Infrastructure.Services;
 
 namespace TravelingApp.UnitTest.Application.Extensions
@@ -13,6 +16,8 @@ namespace TravelingApp.UnitTest.Application.Extensions
     {
         [TestCase(typeof(ICacheService), typeof(RedisCacheService))]
         [TestCase(typeof(IDataSeeder), typeof(DataGenerator))]
+        [TestCase(typeof(IDestinationRepository), typeof(DestinationRepository))]
+        [TestCase(typeof(IUserRepository), typeof(UserRepository))]
         public void AddAttributedServices_Should_Register_The_Marked_Services_Once(Type service, Type implementation)
         {
             var services = new ServiceCollection().AddAttributedServices("TravelingApp");
