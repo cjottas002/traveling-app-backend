@@ -66,9 +66,9 @@ docker compose up --build -d
 
 | Servicio | Imagen | Puerto |
 |----------|--------|--------|
-| traveling-app | Alpine (.NET 10) | 5090 |
-| postgres-traveling-app | postgres:18.3-alpine | 5434 |
-| redis-traveling-app | redis:8.6.2-alpine | 6380 |
+| api | Alpine (.NET 10) | 5090 |
+| postgres | postgres:18.3-alpine | 5434 |
+| redis | redis:8.6.2-alpine | 6380 |
 
 ## Tests
 

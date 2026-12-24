@@ -7,6 +7,13 @@ namespace TravelingApp.Application.Features.Destinations.Commands.Create
 {
     public class CreateDestinationCommand : IRequest<FrameworkResponse<DestinationDto>>
     {
+        /// <summary>
+        /// Identificador asignado por el cliente. Permite crear sin conexión y reintentar sin duplicar.
+        /// Si no se envía, lo genera el servidor.
+        /// </summary>
+        [JsonPropertyName("id")]
+        public Guid? Id { get; set; }
+
         [JsonPropertyName("name")]
         public string Name { get; set; } = string.Empty;
 

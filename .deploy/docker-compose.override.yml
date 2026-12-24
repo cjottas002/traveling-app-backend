@@ -1,10 +1,10 @@
 services:
-  traveling-app:
+  api:
     environment:
       - ASPNETCORE_ENVIRONMENT=${ASPNETCORE_ENVIRONMENT}
       - ASPNETCORE_URLS=http://+:${ASPNETCORE_HTTP_PORTS}
-      - ConnectionStrings__TravelingAppDbConnection=Host=postgres-traveling-app;Port=5432;Database=${POSTGRES_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}
-      - ConnectionStrings__RedisDbConnection=redis-traveling-app:6379
+      - ConnectionStrings__TravelingAppDbConnection=Host=postgres;Port=5432;Database=${POSTGRES_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}
+      - ConnectionStrings__RedisDbConnection=redis:6379
       - Jwt__Key=${JWT_KEY}
       - Jwt__Issuer=${JWT_ISSUER}
       - Jwt__Audience=${JWT_AUDIENCE}
@@ -21,7 +21,7 @@ services:
           memory: "${RESERVE_MEMORY}"
     restart: always
 
-  postgres-traveling-app:
+  postgres:
     environment:
       - POSTGRES_DB=${POSTGRES_DB}
       - POSTGRES_USER=${POSTGRES_USER}
@@ -29,7 +29,7 @@ services:
     ports:
       - "${POSTGRES_PORT}:5432"
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - postgres_data:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
       interval: 5s
@@ -37,7 +37,7 @@ services:
       retries: 5
     restart: always
 
-  redis-traveling-app:
+  redis:
     command: ["redis-server", "--save", "", "--appendonly", "no", "--loglevel", "warning"]
     ports:
       - "${REDIS_PORT}:6379"

@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using AutoMapper;
 using MediatR;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Http;
 using TravelingApp.Application.Abstractions;
 using TravelingApp.Application.Features.Destinations.Models;
@@ -17,10 +18,19 @@ namespace TravelingApp.Application.Features.Destinations.Commands.Create
     {
         public async Task<FrameworkResponse<DestinationDto>> Handle(CreateDestinationCommand request, CancellationToken cancellationToken)
         {
+            var id = request.Id is { } requestId && requestId != Guid.Empty ? requestId : Guid.NewGuid();
+
+            var existing = await dbContext.Destinations
+                .AsNoTracking()
+                .FirstOrDefaultAsync(d => d.Id == id, cancellationToken);
+
+            if (existing != null) return CreateResponse(existing);
+
             var userId = httpContextAccessor.HttpContext?.User.FindFirstValue(ClaimTypes.NameIdentifier) ?? "";
 
             var destination = new Destination
             {
+                Id = id,
                 Name = request.Name,
                 Description = request.Description,
                 Country = request.Country,
@@ -32,13 +42,14 @@ namespace TravelingApp.Application.Features.Destinations.Commands.Create
             dbContext.Destinations.Add(destination);
             await dbContext.SaveChangesAsync(cancellationToken);
 
-            var dto = mapper.Map<DestinationDto>(destination);
+            return CreateResponse(destination);
+        }
 
-            return new FrameworkResponse<DestinationDto>
+        private FrameworkResponse<DestinationDto> CreateResponse(Destination destination) =>
+            new()
             {
-                Data = dto,
+                Data = mapper.Map<DestinationDto>(destination),
                 Count = 1
             };
-        }
     }
 }

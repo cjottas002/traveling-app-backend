@@ -59,6 +59,23 @@ namespace TravelingApp.UnitTest.Application.Features.Account.Commands
         }
 
         [Test]
+        public async Task Handle_Should_Return_UserId_And_Role_When_Login_Succeeds()
+        {
+            var command = new LoginCommand { Username = "admin", Password = "Admin123!" };
+            var user = new User { Id = "123", UserName = "admin", Email = "admin@test.com" };
+
+            _userManagerMock.Setup(m => m.FindByNameAsync(command.Username!)).ReturnsAsync(user);
+            _signInManagerMock.Setup(m => m.CheckPasswordSignInAsync(user, command.Password!, false))
+                .ReturnsAsync(SignInResult.Success);
+            _userManagerMock.Setup(m => m.GetRolesAsync(user)).ReturnsAsync(["Admin"]);
+
+            var result = await _handler.Handle(command, CancellationToken.None);
+
+            result.Data!.UserId.Should().Be("123");
+            result.Data.Role.Should().Be("Admin");
+        }
+
+        [Test]
         public async Task Handle_Should_Return_Error_When_User_Not_Found()
         {
             var command = new LoginCommand { Username = "notfound@test.com", Password = "Admin123!" };

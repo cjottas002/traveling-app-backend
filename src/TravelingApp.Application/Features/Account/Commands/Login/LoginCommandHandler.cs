@@ -43,16 +43,17 @@ namespace TravelingApp.Application.Features.Account.Commands.Login
                 };
             }
 
-            var token = await GenerateJwtTokenAsync(user);
+            var roles = await userManager.GetRolesAsync(user);
+            var token = GenerateJwtToken(user, roles);
 
             return new FrameworkResponse<LoginDto>
             {
-                Data = new LoginDto { Token = token },
+                Data = new LoginDto { UserId = user.Id, Token = token, Role = roles.FirstOrDefault() },
                 Count = 1
             };
         }
 
-        private async Task<string> GenerateJwtTokenAsync(User user)
+        private string GenerateJwtToken(User user, IEnumerable<string> roles)
         {
             var claims = new Dictionary<string, object>
             {
@@ -63,7 +64,6 @@ namespace TravelingApp.Application.Features.Account.Commands.Login
                 [ClaimTypes.NameIdentifier] = user.Id
             };
 
-            var roles = await userManager.GetRolesAsync(user);
             claims[ClaimTypes.Role] = roles.ToList();
 
             var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_jwt.Key!));

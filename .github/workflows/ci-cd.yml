@@ -8,7 +8,7 @@ on:
 
 env:
   DOTNET_VERSION: '10.0.x'
-  DOCKER_IMAGE: traveling-app-alpine
+  DOCKER_IMAGE: traveling-app
 
 jobs:
   # ── Build & Test ──────────────────────────────────
