@@ -2,8 +2,10 @@ using MediatR;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Caching.StackExchangeRedis;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
+using StackExchange.Redis;
 using System.Security.Claims;
 using System.Text;
 using TravelingApp.Application.DependencyInjection;
@@ -11,6 +13,7 @@ using TravelingApp.Application.Features.Account.Commands.Login;
 using TravelingApp.Application.Features.Account.Configuration;
 using TravelingApp.Application.Features.Users.Queries.ListUsers;
 using TravelingApp.Application._Shared.Behaviors;
+using TravelingApp.Domain.Constants;
 using TravelingApp.Domain.Entities;
 using TravelingApp.Infrastructure.Context;
 using TravelingApp.Infrastructure.DependencyInjection;
@@ -26,9 +29,11 @@ namespace TravelingApp.Api
 
             services.AddStackExchangeRedisCache(options =>
             {
-                options.Configuration = configuration.GetConnectionString("RedisDbConnection") ?? "localhost:6379";
                 options.InstanceName = $"TravelingApp.Cache:{configuration["ASPNETCORE_ENVIRONMENT"]}:";
             });
+
+            services.AddOptions<RedisCacheOptions>()
+                .Configure<IConnectionMultiplexer>((options, redis) => options.ConnectionMultiplexerFactory = () => Task.FromResult(redis));
 
             services.AddHttpContextAccessor();
             services.AddControllers();
@@ -125,7 +130,7 @@ namespace TravelingApp.Api
             {
                 opt.SignIn.RequireConfirmedAccount = false;
                 opt.Password.RequireDigit = true;
-                opt.Password.RequiredLength = 8;
+                opt.Password.RequiredLength = PasswordPolicy.MinimumLength;
                 opt.Password.RequireNonAlphanumeric = false;
                 opt.Password.RequireUppercase = true;
                 opt.Password.RequireLowercase = true;

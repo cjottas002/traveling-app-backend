@@ -106,6 +106,20 @@ namespace TravelingApp.UnitTest.Application.Features.Account.Commands
         }
 
         [Test]
+        public async Task Handle_Should_Not_Reveal_Whether_The_User_Exists()
+        {
+            var user = new User { Id = "123", UserName = "admin" };
+            _userManagerMock.Setup(m => m.FindByNameAsync("admin")).ReturnsAsync(user);
+            _userManagerMock.Setup(m => m.FindByNameAsync("unknown")).ReturnsAsync((User?)null);
+            _signInManagerMock.Setup(m => m.CheckPasswordSignInAsync(user, "wrongpass", false)).ReturnsAsync(SignInResult.Failed);
+
+            var wrongPassword = await _handler.Handle(new LoginCommand { Username = "admin", Password = "wrongpass" }, CancellationToken.None);
+            var unknownUser = await _handler.Handle(new LoginCommand { Username = "unknown", Password = "wrongpass" }, CancellationToken.None);
+
+            unknownUser.Should().BeEquivalentTo(wrongPassword);
+        }
+
+        [Test]
         public async Task Handle_Should_Throw_When_UserManager_Fails()
         {
             var command = new LoginCommand { Username = "admin@test.com", Password = "Admin123!" };

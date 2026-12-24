@@ -12,9 +12,7 @@ namespace TravelingApp.Application.Features.Account.Commands.Login
 
             RuleFor(x => x.Password)
                 .NotEmpty()
-                .WithMessage("La contraseña es obligatoria")
-                .MinimumLength(5)
-                .WithMessage("La contraseña debe tener al menos 5 caracteres");
+                .WithMessage("La contraseña es obligatoria");
         }
     }
 }

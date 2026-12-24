@@ -98,7 +98,7 @@ make test-unit
 |--------|------|------|-------------|
 | POST | /api/Account/Login | No | Login, devuelve JWT |
 | POST | /api/Account/Register | No | Registro de usuario |
-| GET | /api/User/List | Bearer | Lista usuarios paginada |
+| GET | /api/User/List | Admin | Lista usuarios paginada |
 | GET | /api/Destination/List | Bearer | Lista destinos paginada |
 | GET | /api/Destination/GetById/{id} | Bearer | Detalle de destino |
 | POST | /api/Destination/Create | Admin | Crear destino |

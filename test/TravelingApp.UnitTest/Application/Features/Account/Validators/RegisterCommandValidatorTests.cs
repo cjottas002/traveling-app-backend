@@ -47,15 +47,29 @@ namespace TravelingApp.UnitTest.Application.Features.Account.Validators
             result.Errors.Should().Contain(e => e.PropertyName == "Password");
         }
 
-        [Test]
-        public async Task Should_Fail_When_Password_Is_Too_Short()
+        [TestCase("Admin12", "al menos 8 caracteres")]
+        [TestCase("admin123", "mayúscula")]
+        [TestCase("ADMIN123", "minúscula")]
+        [TestCase("Administrador", "número")]
+        public async Task Should_Explain_What_The_Password_Lacks(string password, string expectedMessage)
         {
-            var command = new RegisterCommand { Username = "newuser", Password = "1234" };
+            var command = new RegisterCommand { Username = "newuser", Password = password };
 
             var result = await _validator.ValidateAsync(command);
 
-            result.IsValid.Should().BeFalse();
-            result.Errors.Should().Contain(e => e.PropertyName == "Password");
+            result.Errors.Should().ContainSingle(e => e.PropertyName == "Password")
+                .Which.ErrorMessage.Should().Contain(expectedMessage);
+        }
+
+        [TestCase("josé")]
+        [TestCase("new user")]
+        public async Task Should_Fail_When_Username_Has_Characters_Identity_Rejects(string username)
+        {
+            var command = new RegisterCommand { Username = username, Password = "Admin123!" };
+
+            var result = await _validator.ValidateAsync(command);
+
+            result.Errors.Should().ContainSingle(e => e.PropertyName == "Username");
         }
     }
 }

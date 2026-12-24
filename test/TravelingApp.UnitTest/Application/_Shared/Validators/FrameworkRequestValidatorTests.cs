@@ -55,9 +55,27 @@ namespace TravelingApp.UnitTest.Application._Shared.Validators
                 .Which.ErrorMessage.Should().Contain("Id").And.Contain("UpdatedAt");
         }
 
+        [Test]
+        public async Task Should_Fail_When_The_Page_Offset_Overflows()
+        {
+            var result = await _validator.ValidateAsync(new TQuery { PageIndex = int.MaxValue, PageSize = 100 });
+
+            result.Errors.Should().ContainSingle(e => e.PropertyName == "PageIndex");
+        }
+
+        [TestCase(1)]
+        [TestCase(100)]
+        public async Task Should_Pass_With_PageSize_Limits(int pageSize)
+        {
+            var result = await _validator.ValidateAsync(new TQuery { PageSize = pageSize });
+
+            result.IsValid.Should().BeTrue();
+        }
+
         [TestCase(0)]
         [TestCase(-1)]
-        public async Task Should_Fail_When_PageSize_Is_Lower_Than_One(int pageSize)
+        [TestCase(101)]
+        public async Task Should_Fail_When_PageSize_Is_Out_Of_Range(int pageSize)
         {
             var result = await _validator.ValidateAsync(new TQuery { PageSize = pageSize });
 

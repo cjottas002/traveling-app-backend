@@ -12,7 +12,7 @@ namespace TravelingApp.Infrastructure.DependencyInjection
         public static void RegisterDbServices(this IServiceCollection services, IConfiguration configuration)
         {
             var redisConnection = configuration.GetConnectionString("RedisDbConnection") ?? "localhost:6379";
-            services.AddSingleton<IConnectionMultiplexer>(_ => ConnectionMultiplexer.Connect(redisConnection));
+            services.AddSingleton<IConnectionMultiplexer>(_ => ConnectionMultiplexer.Connect(CreateRedisOptions(redisConnection)));
 
             services.AddScoped<CacheInvalidationInterceptor>();
 
@@ -27,6 +27,15 @@ namespace TravelingApp.Infrastructure.DependencyInjection
                 var interceptor = sp.GetRequiredService<CacheInvalidationInterceptor>();
                 options.AddInterceptors(interceptor);
             });
+        }
+
+        /// <summary>La caché es prescindible: sin Redis, la API arranca, responde sin esperar y vuelve a usarlo cuando esté disponible.</summary>
+        private static ConfigurationOptions CreateRedisOptions(string redisConnection)
+        {
+            var options = ConfigurationOptions.Parse(redisConnection);
+            options.AbortOnConnectFail = false;
+            options.BacklogPolicy = BacklogPolicy.FailFast;
+            return options;
         }
     }
 }

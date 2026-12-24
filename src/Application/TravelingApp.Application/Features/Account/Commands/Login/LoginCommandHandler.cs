@@ -23,20 +23,14 @@ namespace TravelingApp.Application.Features.Account.Commands.Login
 
             if (user == null)
             {
-                return new FrameworkResponse<LoginDto>
-                {
-                    Errors = [new ValidationResult("Usuario/Contraseña invalida", [request.Username!])]
-                };
+                return CreateRejection();
             }
 
             var result = await signInManager.CheckPasswordSignInAsync(user, request.Password!, false);
 
             if (!result.Succeeded)
             {
-                return new FrameworkResponse<LoginDto>
-                {
-                    Errors = [new ValidationResult("Usuario/Contraseña invalida", [nameof(request.Password)])]
-                };
+                return CreateRejection();
             }
 
             var roles = await userManager.GetRolesAsync(user);
@@ -46,6 +40,15 @@ namespace TravelingApp.Application.Features.Account.Commands.Login
             {
                 Data = new LoginDto { UserId = user.Id, Token = token, Role = roles.FirstOrDefault() },
                 Count = 1
+            };
+        }
+
+        /// <summary>La misma respuesta en todos los casos, para no revelar si el usuario existe.</summary>
+        private static FrameworkResponse<LoginDto> CreateRejection()
+        {
+            return new FrameworkResponse<LoginDto>
+            {
+                Errors = [new ValidationResult("Usuario o contraseña incorrectos", [nameof(LoginCommand.Username), nameof(LoginCommand.Password)])]
             };
         }
 

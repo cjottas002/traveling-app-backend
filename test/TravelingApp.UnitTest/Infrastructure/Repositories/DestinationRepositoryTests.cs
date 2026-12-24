@@ -70,6 +70,24 @@ namespace TravelingApp.UnitTest.Infrastructure.Repositories
             result.Items.Select(d => d.Name).Should().Equal("C");
         }
 
+        [TestCase("Name")]
+        [TestCase("")]
+        public async Task ListAsync_Should_Return_Each_Destination_In_One_Page_When_The_Order_Has_Ties(string orderBy)
+        {
+            var destinations = new[] { 3, 1, 2 }.Select(CreateWithId).ToArray();
+            await StoreAsync(destinations);
+
+            var ids = new List<Guid>();
+            foreach (var pageIndex in new[] { 1, 2, 3 })
+            {
+                var page = await _repository.ListAsync(
+                    new FrameworkRequest { PageIndex = pageIndex, PageSize = 1, OrderBy = orderBy }, null, CancellationToken.None);
+                ids.AddRange(page.Items.Select(d => d.Id));
+            }
+
+            ids.Should().Equal(destinations.Select(d => d.Id).Order());
+        }
+
         [Test]
         public async Task ListAsync_Should_Order_Descending()
         {
@@ -107,6 +125,13 @@ namespace TravelingApp.UnitTest.Infrastructure.Repositories
 
             var exception = (await act.Should().ThrowAsync<Exception>()).Which;
             exception.GetBaseException().Should().BeOfType<SocketException>();
+        }
+
+        private static Destination CreateWithId(int number)
+        {
+            var destination = DestinationMother.Create();
+            destination.Id = Guid.Parse($"00000000-0000-0000-0000-{number:D12}");
+            return destination;
         }
 
         private async Task StoreAsync(params Destination[] destinations)

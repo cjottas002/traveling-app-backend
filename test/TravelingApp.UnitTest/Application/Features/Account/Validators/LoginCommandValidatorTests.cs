@@ -48,14 +48,13 @@ namespace TravelingApp.UnitTest.Application.Features.Account.Validators
         }
 
         [Test]
-        public async Task Should_Fail_When_Password_Is_Too_Short()
+        public async Task Should_Leave_The_Password_Policy_To_The_Registration()
         {
             var command = new LoginCommand { Username = "admin", Password = "1234" };
 
             var result = await _validator.ValidateAsync(command);
 
-            result.IsValid.Should().BeFalse();
-            result.Errors.Should().Contain(e => e.PropertyName == "Password");
+            result.IsValid.Should().BeTrue();
         }
 
         [Test]
