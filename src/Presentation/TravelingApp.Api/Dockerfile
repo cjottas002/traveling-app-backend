@@ -6,6 +6,7 @@ EXPOSE 8080
 FROM mcr.microsoft.com/dotnet/sdk:10.0-alpine AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
+COPY ["Directory.Build.props", "Directory.Packages.props", "./"]
 COPY ["src/Presentation/TravelingApp.Api/TravelingApp.Api.csproj", "src/Presentation/TravelingApp.Api/"]
 COPY ["src/Application/TravelingApp.Application/TravelingApp.Application.csproj", "src/Application/TravelingApp.Application/"]
 COPY ["src/Domain/TravelingApp.Domain/TravelingApp.Domain.csproj", "src/Domain/TravelingApp.Domain/"]

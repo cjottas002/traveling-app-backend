@@ -20,11 +20,13 @@ API REST para la gestion de viajes, desarrollada con .NET 10 y arquitectura Clea
 ```
 src/
   Domain/TravelingApp.Domain/                    Entidades de dominio
-  Application/TravelingApp.Application/          Handlers CQRS, DTOs, interfaces, behaviors, config
-  Infrastructure/TravelingApp.Infrastructure/    DbContext, migraciones, repositorios, servicios (Redis, seed)
+  Application/TravelingApp.Application/          Handlers CQRS, DTOs, validadores, interfaces, behaviors
+  Infrastructure/TravelingApp.Infrastructure/    DbContext, migraciones, repositorios, servicios (Redis, JWT), datos iniciales
   Presentation/TravelingApp.Api/                 Entry point: controllers, middleware, DI, OpenAPI
 test/
   TravelingApp.UnitTest/                         Tests unitarios con NUnit
+Directory.Build.props            Configuracion comun de los proyectos
+Directory.Packages.props         Versiones de los paquetes
 .deploy/
   docker-compose.yml             Servicios base (app, PostgreSQL, Redis)
   docker-compose.override.yml    Configuracion (puertos, env, volumes, resources)

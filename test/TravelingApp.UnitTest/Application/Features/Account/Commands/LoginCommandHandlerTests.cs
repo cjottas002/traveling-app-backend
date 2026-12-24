@@ -1,11 +1,9 @@
 using FluentAssertions;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.Extensions.Options;
 using Moq;
 using NUnit.Framework;
 using TravelingApp.Application.Features.Account.Commands.Login;
-using TravelingApp.Application.Features.Account.Configuration;
+using TravelingApp.Application.Features.Account.Interfaces;
 using TravelingApp.Domain.Entities;
 
 namespace TravelingApp.UnitTest.Application.Features.Account.Commands
@@ -14,7 +12,7 @@ namespace TravelingApp.UnitTest.Application.Features.Account.Commands
     public class LoginCommandHandlerTests
     {
         private Mock<UserManager<User>> _userManagerMock = null!;
-        private Mock<SignInManager<User>> _signInManagerMock = null!;
+        private Mock<ITokenService> _tokenServiceMock = null!;
         private LoginCommandHandler _handler = null!;
 
         [SetUp]
@@ -24,54 +22,26 @@ namespace TravelingApp.UnitTest.Application.Features.Account.Commands
             _userManagerMock = new Mock<UserManager<User>>(
                 userStore.Object, null!, null!, null!, null!, null!, null!, null!, null!);
 
-            _signInManagerMock = new Mock<SignInManager<User>>(
-                _userManagerMock.Object,
-                new Mock<IHttpContextAccessor>().Object,
-                new Mock<IUserClaimsPrincipalFactory<User>>().Object,
-                null!, null!, null!, null!);
-
-            var jwtOptions = Options.Create(new JwtOptions
-            {
-                Key = "super-secret-key-at-least-32-chars-long!",
-                Issuer = "TestIssuer",
-                Audience = "TestAudience"
-            });
-
-            _handler = new LoginCommandHandler(_userManagerMock.Object, _signInManagerMock.Object, jwtOptions);
+            _tokenServiceMock = new Mock<ITokenService>();
+            _handler = new LoginCommandHandler(_userManagerMock.Object, _tokenServiceMock.Object);
         }
 
         [Test]
-        public async Task Handle_Should_Return_Valid_Response_When_Login_Succeeds()
-        {
-            var command = new LoginCommand { Username = "admin@test.com", Password = "Admin123!" };
-            var user = new User { Id = "123", UserName = "admin@test.com", Email = "admin@test.com" };
-
-            _userManagerMock.Setup(m => m.FindByNameAsync(command.Username!)).ReturnsAsync(user);
-            _signInManagerMock.Setup(m => m.CheckPasswordSignInAsync(user, command.Password!, false))
-                .ReturnsAsync(SignInResult.Success);
-            _userManagerMock.Setup(m => m.GetRolesAsync(user)).ReturnsAsync([]);
-
-            var result = await _handler.Handle(command, CancellationToken.None);
-
-            result.Should().NotBeNull();
-            result.Success.Should().BeTrue();
-            result.Data?.Token.Should().NotBeNullOrEmpty();
-        }
-
-        [Test]
-        public async Task Handle_Should_Return_UserId_And_Role_When_Login_Succeeds()
+        public async Task Handle_Should_Return_UserId_Token_And_Role_When_Login_Succeeds()
         {
             var command = new LoginCommand { Username = "admin", Password = "Admin123!" };
             var user = new User { Id = "123", UserName = "admin", Email = "admin@test.com" };
 
             _userManagerMock.Setup(m => m.FindByNameAsync(command.Username!)).ReturnsAsync(user);
-            _signInManagerMock.Setup(m => m.CheckPasswordSignInAsync(user, command.Password!, false))
-                .ReturnsAsync(SignInResult.Success);
+            _userManagerMock.Setup(m => m.CheckPasswordAsync(user, command.Password!))
+                .ReturnsAsync(true);
             _userManagerMock.Setup(m => m.GetRolesAsync(user)).ReturnsAsync(["Admin"]);
+            _tokenServiceMock.Setup(t => t.CreateToken(user, new[] { "Admin" })).Returns("jwt");
 
             var result = await _handler.Handle(command, CancellationToken.None);
 
             result.Data!.UserId.Should().Be("123");
+            result.Data.Token.Should().Be("jwt");
             result.Data.Role.Should().Be("Admin");
         }
 
@@ -95,8 +65,8 @@ namespace TravelingApp.UnitTest.Application.Features.Account.Commands
             var user = new User { Id = "123", UserName = "admin@test.com", Email = "admin@test.com" };
 
             _userManagerMock.Setup(m => m.FindByNameAsync(command.Username!)).ReturnsAsync(user);
-            _signInManagerMock.Setup(m => m.CheckPasswordSignInAsync(user, command.Password!, false))
-                .ReturnsAsync(SignInResult.Failed);
+            _userManagerMock.Setup(m => m.CheckPasswordAsync(user, command.Password!))
+                .ReturnsAsync(false);
 
             var result = await _handler.Handle(command, CancellationToken.None);
 
@@ -111,7 +81,7 @@ namespace TravelingApp.UnitTest.Application.Features.Account.Commands
             var user = new User { Id = "123", UserName = "admin" };
             _userManagerMock.Setup(m => m.FindByNameAsync("admin")).ReturnsAsync(user);
             _userManagerMock.Setup(m => m.FindByNameAsync("unknown")).ReturnsAsync((User?)null);
-            _signInManagerMock.Setup(m => m.CheckPasswordSignInAsync(user, "wrongpass", false)).ReturnsAsync(SignInResult.Failed);
+            _userManagerMock.Setup(m => m.CheckPasswordAsync(user, "wrongpass")).ReturnsAsync(false);
 
             var wrongPassword = await _handler.Handle(new LoginCommand { Username = "admin", Password = "wrongpass" }, CancellationToken.None);
             var unknownUser = await _handler.Handle(new LoginCommand { Username = "unknown", Password = "wrongpass" }, CancellationToken.None);

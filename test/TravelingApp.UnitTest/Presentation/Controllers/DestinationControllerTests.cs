@@ -57,8 +57,8 @@ namespace TravelingApp.UnitTest.Presentation.Controllers
         }
 
         [TestCase(true, 200)]
-        [TestCase(false, 400)]
-        public async Task Update_Should_Answer_Ok_Or_Bad_Request(bool success, int status)
+        [TestCase(false, 404)]
+        public async Task Update_Should_Answer_Not_Found_When_It_Does_Not_Exist(bool success, int status)
         {
             var command = new UpdateDestinationCommand();
             _mediator.Setup(m => m.Send(command, It.IsAny<CancellationToken>())).ReturnsAsync(CreateResponse<DestinationDto>(success));

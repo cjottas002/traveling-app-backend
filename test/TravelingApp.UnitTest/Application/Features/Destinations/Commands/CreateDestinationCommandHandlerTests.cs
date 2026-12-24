@@ -1,10 +1,9 @@
-using System.Security.Claims;
 using FluentAssertions;
-using Microsoft.AspNetCore.Http;
 using Moq;
 using NUnit.Framework;
 using TravelingApp.Application.Features.Destinations.Commands.Create;
 using TravelingApp.Application.Features.Destinations.Interfaces;
+using TravelingApp.Application._Shared.Interfaces;
 using TravelingApp.Domain.Entities;
 using TravelingApp.UnitTest.Support;
 
@@ -19,11 +18,8 @@ namespace TravelingApp.UnitTest.Application.Features.Destinations.Commands
         [SetUp]
         public void Setup()
         {
-            var user = new ClaimsPrincipal(new ClaimsIdentity([new Claim(ClaimTypes.NameIdentifier, "1234567A")]));
-            var httpContextAccessor = new HttpContextAccessor { HttpContext = new DefaultHttpContext { User = user } };
-
             _repository = new Mock<IDestinationRepository>();
-            _handler = new CreateDestinationCommandHandler(_repository.Object, TestMapper.Create(), httpContextAccessor);
+            _handler = new CreateDestinationCommandHandler(_repository.Object, TestMapper.Create(), Mock.Of<ICurrentUser>(u => u.Id == "1234567A"));
         }
 
         [Test]

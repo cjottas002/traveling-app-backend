@@ -1,13 +1,19 @@
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
+using TravelingApp.Api.DependencyInjection;
 using TravelingApp.Api.Middleware;
-using TravelingApp.Api;
+using TravelingApp.Application.DependencyInjection;
 using TravelingApp.Infrastructure.Context;
+using TravelingApp.Infrastructure.DependencyInjection;
 using TravelingApp.Infrastructure.Seeding;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.RegisterServices(builder.Configuration);
+builder.Services
+    .AddApplication()
+    .AddInfrastructure(builder.Configuration)
+    .AddPresentation(builder.Configuration)
+    .AddAttributedServices("TravelingApp");
 
 builder.Logging.ClearProviders();
 builder.Logging.AddConsole();

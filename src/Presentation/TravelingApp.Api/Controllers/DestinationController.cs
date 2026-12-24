@@ -41,7 +41,7 @@ namespace TravelingApp.Api.Controllers
         public async Task<IActionResult> Update([FromBody] UpdateDestinationCommand request)
         {
             var result = await mediator.Send(request);
-            return result.Success ? Ok(result) : BadRequest(result);
+            return result.Success ? Ok(result) : NotFound(result);
         }
 
         [HttpDelete("{id:guid}")]

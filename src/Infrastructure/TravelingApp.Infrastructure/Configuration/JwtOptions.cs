@@ -1,12 +1,15 @@
-﻿namespace TravelingApp.Application.Features.Account.Configuration
+namespace TravelingApp.Infrastructure.Configuration
 {
     public class JwtOptions
     {
         public const string SectionName = "Jwt";
 
         public string? Key { get; set; }
+
         public string? Issuer { get; set; }
+
         public string? Audience { get; set; }
+
         public int ExpireMinutes { get; set; } = 60;
     }
 }
