@@ -19,12 +19,12 @@ API REST para la gestion de viajes, desarrollada con .NET 10 y arquitectura Clea
 
 ```
 src/
-  TravelingApp.Domain/           Entidades de dominio
-  TravelingApp.Application/      Handlers CQRS, DTOs, interfaces, behaviors, config
-  TravelingApp.Infraestructure/  DbContext, migraciones, servicios (Redis, seed)
-  TravelingApp.API/              Entry point: controllers, middleware, DI, OpenAPI
+  Domain/TravelingApp.Domain/                    Entidades de dominio
+  Application/TravelingApp.Application/          Handlers CQRS, DTOs, interfaces, behaviors, config
+  Infrastructure/TravelingApp.Infraestructure/   DbContext, migraciones, servicios (Redis, seed)
+  Presentation/TravelingApp.Api/                 Entry point: controllers, middleware, DI, OpenAPI
 test/
-  TravelingApp.UnitTest/         Tests unitarios con NUnit
+  TravelingApp.UnitTest/                         Tests unitarios con NUnit
 .deploy/
   docker-compose.yml             Servicios base (app, PostgreSQL, Redis)
   docker-compose.override.yml    Configuracion (puertos, env, volumes, resources)
@@ -35,21 +35,42 @@ test/
 
 ## Requisitos
 
-- .NET 10 SDK
-- PostgreSQL (local o Docker)
-- Redis (local o Docker)
+- Docker
+- GNU Make (en Windows, con Git Bash)
+- .NET 10 SDK, solo para ejecutar la API fuera de Docker o pasar los tests
+
+## Puesta en marcha
+
+```bash
+make install
+```
+
+Construye la API y la levanta con PostgreSQL y Redis en `http://localhost:5090`, con datos de ejemplo.
+
+| Comando | Descripcion |
+|---------|-------------|
+| `make install` | Construye la imagen y levanta todo |
+| `make up` | Levanta todo sin reconstruir |
+| `make down` | Lo detiene y conserva los datos |
+| `make db` | Levanta solo PostgreSQL y Redis |
+| `make test-unit` | Ejecuta los tests unitarios |
 
 ## Configuracion
 
 Los secretos (connection string, JWT key) se configuran via variables de entorno o `appsettings.Development.json`.
-- PostgreSQL: `postgres` / `postgres` en puerto 5432
-- Redis: `localhost:6379`
+- PostgreSQL: `postgres` / `postgres` en puerto 5434
+- Redis: `localhost:6380`
 
 ## Ejecucion local
 
+Levanta solo las bases de datos y arranca la API desde la terminal o el IDE:
+
 ```bash
-dotnet run --project src/TravelingApp.API
+make db
+dotnet run --project src/Presentation/TravelingApp.Api
 ```
+
+`make db` detiene la API de Docker, porque usa el mismo puerto.
 
 La API estara disponible en `http://localhost:5090`.
 
@@ -58,11 +79,6 @@ La API estara disponible en `http://localhost:5090`.
 - En ambos entornos, el documento OpenAPI esta en `/openapi/v1.json`.
 
 ## Docker
-
-```bash
-cd .deploy
-docker compose up --build -d
-```
 
 | Servicio | Imagen | Puerto |
 |----------|--------|--------|
@@ -73,7 +89,7 @@ docker compose up --build -d
 ## Tests
 
 ```bash
-dotnet test
+make test-unit
 ```
 
 ## Endpoints principales

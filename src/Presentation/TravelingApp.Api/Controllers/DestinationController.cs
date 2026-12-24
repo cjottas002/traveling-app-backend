@@ -7,7 +7,7 @@ using TravelingApp.Application.Features.Destinations.Commands.Update;
 using TravelingApp.Application.Features.Destinations.Queries.GetById;
 using TravelingApp.Application.Features.Destinations.Queries.List;
 
-namespace TravelingApp.API.Controllers
+namespace TravelingApp.Api.Controllers
 {
     [ApiController]
     [Authorize]

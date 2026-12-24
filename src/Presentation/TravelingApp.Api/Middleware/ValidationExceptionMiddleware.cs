@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using TravelingApp.Application.Models;
 
-namespace TravelingApp.API.Middleware
+namespace TravelingApp.Api.Middleware
 {
     public class ValidationExceptionMiddleware(RequestDelegate next)
     {
@@ -27,5 +27,4 @@ namespace TravelingApp.API.Middleware
             }
         }
     }
-
 }

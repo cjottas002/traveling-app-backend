@@ -1,0 +1,45 @@
+@host = http://localhost:5090
+@destinationId = 5b0f8c52-6a3e-4d0b-9a51-2f6d1c7e4a10
+
+# Requiere ejecutar antes Login en Account.http.
+# Crear, editar y borrar usan el mismo identificador, así que se pueden ejecutar en orden.
+
+### List
+GET {{host}}/api/Destination/List?pageIndex=1&pageSize=10&orderBy=Name&orderByAsc=true
+Authorization: Bearer {{token}}
+
+### Create (solo Admin)
+POST {{host}}/api/Destination/Create
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "id": "{{destinationId}}",
+  "name": "Playa de Cancún",
+  "description": "Hermosas playas de arena blanca y aguas turquesa en la Riviera Maya",
+  "country": "México",
+  "imageUrl": "https://images.unsplash.com/photo-1510414842594-a61c69b5ae57",
+  "category": "beach"
+}
+
+### GetById
+GET {{host}}/api/Destination/GetById/{{destinationId}}
+Authorization: Bearer {{token}}
+
+### Update (solo Admin)
+PUT {{host}}/api/Destination/Update
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "id": "{{destinationId}}",
+  "name": "Playa de Cancún Updated",
+  "description": "Playas paradisíacas en la Riviera Maya mexicana",
+  "country": "México",
+  "imageUrl": "https://images.unsplash.com/photo-1510414842594-a61c69b5ae57",
+  "category": "beach"
+}
+
+### Delete (solo Admin)
+DELETE {{host}}/api/Destination/Delete/{{destinationId}}
+Authorization: Bearer {{token}}

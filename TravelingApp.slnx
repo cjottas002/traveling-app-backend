@@ -1,9 +1,16 @@
 <Solution>
-  <Folder Name="/src/">
-    <Project Path="src/TravelingApp.API/TravelingApp.API.csproj" />
-    <Project Path="src/TravelingApp.Application/TravelingApp.Application.csproj" />
-    <Project Path="src/TravelingApp.Domain/TravelingApp.Domain.csproj" />
-    <Project Path="src/TravelingApp.Infraestructure/TravelingApp.Infraestructure.csproj" />
+  <Folder Name="/src/" />
+  <Folder Name="/src/Domain/">
+    <Project Path="src/Domain/TravelingApp.Domain/TravelingApp.Domain.csproj" />
+  </Folder>
+  <Folder Name="/src/Application/">
+    <Project Path="src/Application/TravelingApp.Application/TravelingApp.Application.csproj" />
+  </Folder>
+  <Folder Name="/src/Infrastructure/">
+    <Project Path="src/Infrastructure/TravelingApp.Infraestructure/TravelingApp.Infraestructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Presentation/">
+    <Project Path="src/Presentation/TravelingApp.Api/TravelingApp.Api.csproj" />
   </Folder>
   <Folder Name="/test/">
     <Project Path="test/TravelingApp.UnitTest/TravelingApp.UnitTest.csproj" />

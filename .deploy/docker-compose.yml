@@ -1,10 +1,12 @@
+name: traveling-app
+
 services:
   api:
     container_name: api
     image: traveling-app
     build:
       context: ..
-      dockerfile: src/TravelingApp.API/Dockerfile
+      dockerfile: src/Presentation/TravelingApp.Api/Dockerfile
     depends_on:
       postgres:
         condition: service_healthy

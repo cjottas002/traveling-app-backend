@@ -23,7 +23,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\TravelingApp.Application\TravelingApp.Application.csproj" />
+    <ProjectReference Include="..\..\src\Application\TravelingApp.Application\TravelingApp.Application.csproj" />
   </ItemGroup>
 
 </Project>

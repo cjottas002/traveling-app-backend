@@ -17,7 +17,7 @@ using FluentValidation;
 using TravelingApp.Application.Features.Account.Commands.Login;
 using TravelingApp.Application.Features.Users.Queries.ListUsers;
 
-namespace TravelingApp.API
+namespace TravelingApp.Api
 {
     public static class DependencyContainer
     {

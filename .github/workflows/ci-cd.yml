@@ -75,7 +75,7 @@ jobs:
           docker build \
             -t ${{ env.DOCKER_IMAGE }}:${{ github.sha }} \
             -t ${{ env.DOCKER_IMAGE }}:latest \
-            -f src/TravelingApp.API/Dockerfile .
+            -f src/Presentation/TravelingApp.Api/Dockerfile .
 
   # ── Deploy ────────────────────────────────────────
   deploy:

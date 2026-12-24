@@ -1,0 +1,7 @@
+@host = http://localhost:5090
+
+# Requiere ejecutar antes Login en Account.http.
+
+### List
+GET {{host}}/api/User/List?pageIndex=1&pageSize=10&orderBy=UserName&orderByAsc=true
+Authorization: Bearer {{token}}

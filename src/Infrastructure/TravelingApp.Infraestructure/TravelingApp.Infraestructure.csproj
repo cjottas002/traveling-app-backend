@@ -27,8 +27,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\TravelingApp.Application\TravelingApp.Application.csproj" />
-    <ProjectReference Include="..\TravelingApp.Domain\TravelingApp.Domain.csproj" />
+    <ProjectReference Include="..\..\Application\TravelingApp.Application\TravelingApp.Application.csproj" />
+    <ProjectReference Include="..\..\Domain\TravelingApp.Domain\TravelingApp.Domain.csproj" />
   </ItemGroup>
 
 </Project>

@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using TravelingApp.Application.Features.Account.Commands.Login;
 using TravelingApp.Application.Features.Account.Commands.Register;
 
-namespace TravelingApp.API.Controllers
+namespace TravelingApp.Api.Controllers
 {
     [ApiController]
     [Route("api/[controller]/[action]")]

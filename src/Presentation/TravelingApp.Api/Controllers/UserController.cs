@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TravelingApp.Application.Features.Users.Queries.ListUsers;
 
-namespace TravelingApp.API.Controllers
+namespace TravelingApp.Api.Controllers
 {
     [ApiController]
     [Authorize]

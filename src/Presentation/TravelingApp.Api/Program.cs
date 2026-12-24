@@ -2,8 +2,8 @@ using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 using TravelingApp.Application.Abstractions;
 using TravelingApp.Infraestructure.Context;
-using TravelingApp.API;
-using TravelingApp.API.Middleware;
+using TravelingApp.Api;
+using TravelingApp.Api.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 

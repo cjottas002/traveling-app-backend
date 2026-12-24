@@ -1,0 +1,22 @@
+@host = http://localhost:5090
+
+### Login
+# Guarda el token para las peticiones de User.http y Destination.http. Ejecutar primero.
+POST {{host}}/api/Account/Login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "Admin123!"
+}
+
+> {% client.global.set("token", response.body.data.token); %}
+
+### Register
+POST {{host}}/api/Account/Register
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "password": "Test1234"
+}
