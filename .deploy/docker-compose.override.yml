@@ -19,7 +19,7 @@ services:
         reservations:
           cpus: "${RESERVE_CPUS}"
           memory: "${RESERVE_MEMORY}"
-    restart: always
+    restart: "no"
 
   postgres:
     environment:
@@ -35,13 +35,13 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
-    restart: always
+    restart: "no"
 
   redis:
     command: ["redis-server", "--save", "", "--appendonly", "no", "--loglevel", "warning"]
     ports:
       - "${REDIS_PORT}:6379"
-    restart: always
+    restart: "no"
 
 volumes:
   postgres_data:
